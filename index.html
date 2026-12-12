@@ -133,7 +133,7 @@ dialog label{font-size:13px;color:var(--mut);display:grid;gap:4px}
 <div class="top"><div><h1 id="title">Дрони</h1><p id="sub"></p></div><button class="pri" id="add"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>Додати</span></button></div>
 <div id="msg">Завантаження даних…</div>
 
-<section id="rep" hidden><div class="days" id="days"></div><div class="chips" id="pbar"><button type="button" data-p="day" aria-pressed="true">За день</button><button type="button" data-p="week" aria-pressed="false">За тиждень</button><button type="button" data-p="month" aria-pressed="false">За місяць</button></div><div class="bar"><label class="sub" style="display:grid;gap:3px">З<input type="date" id="rf"></label><label class="sub" style="display:grid;gap:3px">По<input type="date" id="rt"></label><button id="rcopy" style="align-self:end">Копіювати звіт</button></div><div id="rout"></div><span class="note">Звіт складається з історії змін: що прийнято, що зроблено, що витрачено зі складу. <span id="rstart"></span> Його можна скопіювати й надіслати.</span></section>
+<section id="rep" hidden><div class="days" id="days"></div><div class="chips" id="pbar"><button type="button" data-p="day" aria-pressed="true">За день</button><button type="button" data-p="week" aria-pressed="false">За тиждень</button><button type="button" data-p="month" aria-pressed="false">За місяць</button></div><div class="bar"><label class="sub" style="display:grid;gap:3px">З<input type="date" id="rf"></label><label class="sub" style="display:grid;gap:3px">По<input type="date" id="rt"></label><button id="rcopy" style="align-self:end">Копіювати звіт</button><button id="rshare" class="pri" style="align-self:end">Надіслати звіт</button></div><div id="rout"></div><span class="note">Звіт складається з історії змін: що прийнято, що зроблено, що витрачено зі складу. <span id="rstart"></span> Його можна скопіювати й надіслати.</span></section>
 <section id="set" hidden style="display:grid;gap:14px;max-width:720px">
 <div class="panel" style="padding:16px;display:grid;gap:12px"><h3 style="font-size:18px">Вигляд</h3>
 <div><div class="sub" style="margin-bottom:6px">Тема</div><div class="chips" id="sTheme" style="margin:0"><button type="button" data-v="auto">Як у системі</button><button type="button" data-v="light">День</button><button type="button" data-v="dark">Ніч</button></div></div>
@@ -155,7 +155,7 @@ dialog label{font-size:13px;color:var(--mut);display:grid;gap:4px}
 <dialog id="dlg"><form id="f" method="dialog">
 <div class="dh"><button type="button" id="back" aria-label="Назад">‹</button><h2 id="ft">Новий запис</h2></div><div id="dav" hidden></div>
 <div class="full" id="fields" style="display:grid;grid-template-columns:inherit;gap:10px;grid-column:1/-1"></div>
-<div class="full" id="wlog" hidden style="display:grid;gap:8px;border-top:1px solid var(--line);padding-top:12px"><b style="font-size:15px">Журнал робіт</b><div id="wl" style="display:grid;gap:6px;max-height:220px;overflow:auto"></div><div style="display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:8px"><select id="wtype" aria-label="Тип запису"></select><input id="wtext" placeholder="що знайдено / зроблено / поставлено" aria-label="Опис"></div><button type="button" id="wadd">+ Додати в журнал</button></div>
+<div class="full" id="wlog" hidden style="display:grid;gap:8px;border-top:1px solid var(--line);padding-top:12px"><b style="font-size:15px">Журнал робіт</b><div id="wl" style="display:grid;gap:6px;max-height:220px;overflow:auto"></div><div style="display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:8px"><select id="wtype" aria-label="Тип запису"></select><input id="wtext" placeholder="що знайдено / зроблено / поставлено" aria-label="Опис"></div><div style="display:grid;grid-template-columns:minmax(0,1fr) 5.5em;gap:8px"><select id="wmat" aria-label="Витратний матеріал"></select><input id="wqty" type="number" min="1" step="1" inputmode="numeric" placeholder="к-сть" aria-label="Кількість"></div><button type="button" id="wadd">+ Додати в журнал</button></div>
 <div class="hist" id="hist"></div>
 <div class="act"><button type="button" class="del" id="del" hidden>Видалити</button><button type="button" id="cancel">Скасувати</button><button type="submit" class="pri" id="save">Зберегти</button></div>
 </form></dialog><div id="toast" hidden><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><span id="tmsg">Збережено</span></div></div>
@@ -290,14 +290,19 @@ function drawSet(){
 for(const [id,key] of [['#sTheme','theme'],['#sAcc','acc'],['#sSize','size'],['#sStart','start']])$(id).addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;PREF[key]=b.dataset.v;savePref();applyPref();drawSet()});
 function drawLog(it){
  $('#wtype').innerHTML=WT.map((t,i)=>`<option value="${i}">${t}</option>`).join('');
+ $('#wmat').innerHTML='<option value="">Матеріал зі складу (не обов\'язково)</option>'+data.stock.slice().sort((a,b)=>String(a.name).localeCompare(String(b.name),'uk')).map(m=>`<option value="${esc(m.id)}">${esc(m.name)}${m.spec?' '+esc(m.spec):''} — є ${esc(m.qty??0)} ${esc(m.unit||'шт')}</option>`).join('');$('#wqty').value='';
  const L=(it.log||[]).slice().reverse();
  $('#wl').innerHTML=L.length?L.map(e=>`<div style="display:flex;gap:8px;align-items:baseline;font-size:14px"><span class="k" style="flex:none;width:5.5em">${esc(fd(e.d))}</span><span class="c ${WTC[e.t]||''}" style="flex:none;display:inline-flex;gap:4px;align-items:center">${svg(WTI[e.t]||'note','').replace('class="i "','style="width:14px;height:14px"')}${WT[e.t]||'Інше'}</span><span>${esc(e.x)}</span></div>`).join(''):'<span class="sub">Записів ще немає. Після діагностики чи роботи додайте, що зроблено.</span>';
 }
 $('#wadd').onclick=async()=>{
- const it=data.drone.find(i=>i.id===editId);const x=$('#wtext').value.trim();if(!it||!x)return;
- const t=Number($('#wtype').value),{id,...old}=it,d={...old,log:[...(it.log||[]),{d:today(),t,x}]};delete d.hist;delete d.upd;
+ const it=data.drone.find(i=>i.id===editId);let x=$('#wtext').value.trim();if(!it)return;
+ const mat=data.stock.find(m=>m.id===$('#wmat').value),mq=Math.max(0,Math.round(Number($('#wqty').value)||0))||(mat?1:0);
+ if(mat){const used=(mat.name+(mat.spec?' '+mat.spec:''))+' × '+mq+' '+(mat.unit||'шт');x=x?x+' (витрачено: '+used+')':'Витрачено: '+used}
+ if(!x)return;
+ const t=Number($('#wtype').value),{id,...old}=it,d={...old,log:[...(it.log||[]),{d:today(),t,x,...(mat?{m:mat.id,q:mq}:{})}]};delete d.hist;delete d.upd;
  $('#wadd').disabled=true;
- try{await save(id,d,it);const h=d.hist;h[h.length-1].t='журнал: '+WT[t]+' — '+x;await cols.drone.doc(id).set(d);$('#wtext').value='';drawLog(d);toast('Додано в журнал')}catch(err){$('#msg').textContent='Не вдалося зберегти: '+(err?.message||err)}
+ try{if(mat){const {id:mid,...mo}=mat,md={...mo,qty:Math.max(0,(Number(mat.qty)||0)-mq)};delete md.hist;delete md.upd;const t0=tab;tab='stock';const pr=save(mid,md,mat);tab=t0;await pr;const mh=md.hist;mh[mh.length-1].t='на борт '+(it.bort||it.name)+': −'+mq;await cols.stock.doc(mid).set(md)}
+ await save(id,d,it);const h=d.hist;h[h.length-1].t='журнал: '+WT[t]+' — '+x;await cols.drone.doc(id).set(d);$('#wtext').value='';drawLog(d);toast(mat?'Додано, списано зі складу':'Додано в журнал')}catch(err){$('#msg').textContent='Не вдалося зберегти: '+(err?.message||err)}
  $('#wadd').disabled=false;
 };
 function diff(a,b){const o=[];for(const [k,lab] of F[tab]){let x=a[k]??'',y=b[k]??'';if(k==='stage'){x=STG[st(a)];y=STG[st(b)]}if(k==='ds'){x=DS[ds(a)];y=DS[ds(b)]}if(String(x)!==String(y))o.push(lab.toLowerCase()+': '+(x===''?'—':x)+' → '+(y===''?'—':y))}return o.join('; ')}
@@ -375,6 +380,7 @@ function rep(){
  const any=S.some(x=>x[1].length);
  $('#rout').innerHTML=`<h2 style="font-size:22px;margin:8px 0 12px">Звіт за ${esc(per)}</h2>`+(any?`<div class="stats">${S.map(([t,l])=>`<div class="stat" style="cursor:default"><b>${l.length}</b><span>${t}</span></div>`).join('')}</div>`+S.filter(x=>x[1].length).map(([t,l])=>`<h3 style="margin:16px 0 6px">${t}</h3><ul class="panel">${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join(''):'<div class="empty panel">За цей період змін немає.</div>');
 }
+$('#rshare').onclick=async()=>{if(navigator.share){try{await navigator.share({title:'Звіт майстерні',text:repText})}catch(e){}return}try{await navigator.clipboard.writeText(repText);toast('Звіт скопійовано')}catch{toast('Не вдалося')}};
 $('#rcopy').onclick=async()=>{try{await navigator.clipboard.writeText(repText);$('#rcopy').textContent='Скопійовано'}catch{$('#rcopy').textContent='Не вдалося'}setTimeout(()=>$('#rcopy').textContent='Копіювати звіт',1500)};
 $('#copy').onclick=async()=>{const t=list.map(it=>tab==='drone'?`${it.name}${it.bort?' — '+it.bort:''}${mods(it).map(x=>'; '+TL[x.t]+' '+x.m.sn).join('')}${(it.log||[]).length?'; останнє: '+(WT[it.log[it.log.length-1].t]||'')+' — '+it.log[it.log.length-1].x:''}`:W.includes(tab)?`${TL[tab]} s/n ${it.sn}${it.model?' '+it.model:''} — ${STG[st(it)]}${it.bort?', борт '+it.bort:''}${it.issue?': '+it.issue:''}`:`${it.name}${it.spec?' ('+it.spec+')':''}${it.sn?' s/n '+it.sn:''} — ${it.qty} ${it.unit}${it.place?', '+it.place:''}`).join('\n');try{await navigator.clipboard.writeText(t);$('#copy').textContent='Скопійовано'}catch{$('#copy').textContent='Не вдалося'}setTimeout(()=>$('#copy').textContent='Копіювати список',1500)};
 applyPref();
