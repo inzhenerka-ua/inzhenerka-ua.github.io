@@ -1,112 +1,113 @@
 <!DOCTYPE html>
-<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Облік майстерні</title>
 <meta name="claude:search" content="Є звіти про зроблене за день, тиждень і місяць. Програма обліку майстерні: дрони за номером борту, модулі R2D2 і термінали Starlink з етапами ремонту, витратний матеріал. Склад розбитий на категорії: кріплення, клей, кабелі, термоусадка, модулі. Окремо ведеться список дронів із серійними номерами встановлених модулів, щоб пошуком знайти, де що стоїть. Тут ведуть прилади за вкладками «В роботі», «Очікує» і «Зроблено» з етапами (прийнято, діагностика, ремонт, налаштування, видано) і склад компонентів з кількістю, місцем і мінімальним залишком. Виглядає як щільна інженерна таблиця з синьою смугою заголовка і лічильниками стану.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0b0f1c,#e8ecf8);--mut:light-dark(#5a6280,#9aa3c0);--zone:light-dark(#eef2ff,#141a30);--line:light-dark(#d5dcf3,#26304f);--blue:#1240e0;--ok:light-dark(#0f7a3d,#4cd486);--warn:light-dark(#a65d00,#ffb44c);--bad:light-dark(#c4210e,#ff7a66)}
+:root{color-scheme:light dark;
+--page:light-dark(#f6f6f3,#0d0e11);--card:light-dark(#fff,#16181d);--ink:light-dark(#1a1c21,#eceef2);--mut:light-dark(#686d7a,#9aa0ad);--line:light-dark(#e5e5e0,#272a31);--zone:light-dark(#f1f1ed,#1d2026);
+--acc:light-dark(#2d5be3,#86a2ff);--accb:light-dark(#eaf0ff,#1a2240);
+--ok:light-dark(#18794e,#4cc38a);--okb:light-dark(#e6f4ec,#10261b);--warn:light-dark(#a35200,#f5a34a);--warnb:light-dark(#fdf0e1,#2a1d0c);--bad:light-dark(#c4320a,#ff8a6b);--badb:light-dark(#fce9e4,#2c140e);--mid:var(--acc);--midb:var(--accb)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;margin:0;line-height:1.05}
-header{background:var(--blue);color:#fff;padding:20px 16px}
-header .w{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between}
-h1{font-size:clamp(28px,5vw,44px)}
-header p{margin:6px 0 0;opacity:.85;font-size:15px}
-.w{max-width:1240px;margin:0 auto}
-main{padding:16px}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;margin:0;line-height:1.1}
 button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
-button{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--zone);cursor:pointer}
-button.pri{background:#fff;color:var(--blue);border:0;font-weight:600}
-main button.pri{background:var(--blue);color:#fff}
+button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+button:hover{border-color:var(--mut)}
+button.pri{background:var(--acc);color:light-dark(#fff,#0d0e11);border:0;font-weight:600}
 button.del{color:var(--bad)}
-:focus-visible{outline:3px solid #ff9d00;outline-offset:2px}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
-#cbar button{min-height:36px;font-size:14px;padding:0 12px}.tabs button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:14px}
-.stat{background:var(--zone);border-radius:8px;padding:10px 12px;cursor:pointer;border:2px solid transparent;text-align:left;min-height:auto;display:block;width:100%}
-.stat[aria-pressed=true]{border-color:var(--blue)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+svg.i{width:20px;height:20px;flex:none}
+.app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+aside{background:var(--card);border-right:1px solid var(--line);padding:20px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:18px}
+.logo{display:flex;gap:10px;align-items:center;padding:0 6px}
+.logo span{width:36px;height:36px;border-radius:10px;background:var(--ink);color:var(--card);display:grid;place-items:center}
+.logo b{font:600 18px/1.1 "Space Grotesk",sans-serif}.logo small{display:block;color:var(--mut);font-size:12px}
+#tabs{display:flex;flex-direction:column;gap:2px}
+#tabs button{display:flex;align-items:center;gap:12px;border:0;background:transparent;color:var(--mut);font-weight:500;text-align:left;padding:0 12px}
+#tabs button:hover{background:var(--zone);color:var(--ink)}
+#tabs button[aria-pressed=true]{background:var(--accb);color:var(--acc);font-weight:600}
+#sum{margin-top:auto;display:grid;gap:6px;font-size:13px;color:var(--mut);padding:0 6px}
+#sum span{display:flex;justify-content:space-between}#sum b{color:var(--ink)}
+#ver{font-size:12px;color:var(--mut);padding:0 6px}
+.main{padding:28px clamp(16px,3vw,40px) 40px;max-width:1240px;width:100%}
+.top{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:20px}
+#title{font-size:clamp(28px,4vw,40px)}#sub{margin:4px 0 0;color:var(--mut);font-size:15px}
+#add{display:flex;gap:8px;align-items:center}
+#msg{padding:12px 14px;background:var(--warnb);color:var(--warn);border-radius:10px;margin-bottom:16px}#msg:empty{display:none}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:16px}
+.stat{display:block;width:100%;text-align:left;min-height:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.stat[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
 .stat b{display:block;font:600 30px/1.1 "Space Grotesk",sans-serif}
-.stat span{font-size:13px;color:var(--mut)}
-.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.bar input{flex:1 1 240px}
-input,select,textarea{min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);width:100%}
-.bar select{width:auto}
+.stat span{font-size:13px;color:var(--mut);display:flex;gap:6px;align-items:center}
+.stat span::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.5}
+.stat .ok~span::before,.stat b.ok+span::before{background:var(--ok);opacity:1}.stat b.warn+span::before{background:var(--warn);opacity:1}.stat b.bad+span::before{background:var(--bad);opacity:1}.stat b.mid+span::before{background:var(--acc);opacity:1}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}.mid{color:var(--acc)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.chips button{min-height:36px;font-size:14px;padding:0 14px;border-radius:99px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.search{flex:1 1 260px;position:relative}.search svg{position:absolute;left:12px;top:12px;color:var(--mut)}
+.search input{padding-left:40px}
+input,select,textarea{min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);width:100%}
+.note{display:block;font-size:13px;color:var(--mut);margin:0 0 12px}#lists>.note{margin-top:12px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:15px}
-th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;border-bottom:2px solid var(--ink);padding:6px 8px}
-td{border-bottom:1px solid var(--line);padding:8px;vertical-align:top}
-tr.r{cursor:pointer}tr.r:hover td{background:var(--zone)}
+th{text-align:left;font-size:12px;color:var(--mut);font-weight:600;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--zone)}
+td{border-bottom:1px solid var(--line);padding:14px 16px;vertical-align:top}
+tr.r{cursor:pointer}tr.r:hover td{background:var(--zone)}tr.r:last-child td{border-bottom:0}
 td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
-.nm{font-weight:600}.sub{font-size:13px;color:var(--mut)}
-.c{display:inline-block;padding:2px 8px;border-radius:99px;font-size:13px;font-weight:600;background:var(--zone)}
-.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}.mid{color:var(--blue)}:root[data-theme=dark] .mid{color:#8fa8ff}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .mid{color:#8fa8ff}}
-.pm{display:flex;gap:4px;margin-top:4px}.pm button{min-height:36px;min-width:44px;padding:0 8px}
-.k{font-size:12px;color:var(--mut)}
-#msg{padding:12px;background:var(--zone);border-radius:8px;margin-bottom:12px}
-#msg:empty{display:none}
-.empty{padding:32px 8px;text-align:center;color:var(--mut)}
-dialog{border:0;border-radius:12px;padding:0;width:min(560px,94vw);background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0006}
-dialog form{padding:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.nm{font-weight:600}.sub{font-size:13px;color:var(--mut)}.k{font-size:12px;color:var(--mut);margin-top:2px}
+.c{display:inline-block;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:600;background:var(--zone);white-space:nowrap}
+.c.ok{background:var(--okb)}.c.warn{background:var(--warnb)}.c.bad{background:var(--badb)}.c.mid{background:var(--accb)}
+.mod{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:3px 8px;margin:2px 4px 2px 0;font-size:13px;color:var(--mut)}
+.mod b{color:var(--ink);font-weight:600}.mod i{font-style:normal;font-size:12px}
+.pm{display:flex;gap:4px;margin-top:6px}.pm button{min-height:34px;min-width:44px;padding:0 8px;font-size:14px}
+.empty{padding:40px 16px;text-align:center;color:var(--mut)}
+.empty svg{width:40px;height:40px;opacity:.5;display:block;margin:0 auto 8px}
+dialog{border:0;border-radius:18px;padding:0;width:min(580px,94vw);background:var(--card);color:var(--ink);box-shadow:0 24px 80px #0007}
+dialog::backdrop{background:#0006}
+dialog form{padding:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 dialog h2{grid-column:1/-1;font-size:24px;margin-bottom:4px}
-dialog label{font-size:13px;color:var(--mut);display:grid;gap:3px}
+dialog label{font-size:13px;color:var(--mut);display:grid;gap:4px}
 .full{grid-column:1/-1}
-.act{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:6px}
-.act .del{margin-right:auto}
-.hist{grid-column:1/-1;font-size:13px;color:var(--mut);max-height:120px;overflow:auto;background:var(--zone);border-radius:8px;padding:8px}
-.hist:empty{display:none}
-foot,.note{display:block;font-size:13px;color:var(--mut);margin-top:16px}
-@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut);font-size:13px}.stack td:empty{display:none}dialog form{grid-template-columns:minmax(0,1fr)}}
-
-/* 0.0.3 visual */
-:root{--page:light-dark(#f3f5fb,#070a14);--card:light-dark(#fff,#0f1426);--okb:light-dark(#e3f6ea,#0f2a1b);--warnb:light-dark(#fff1dc,#2e2108);--badb:light-dark(#fde6e2,#33110c);--midb:light-dark(#e6ecff,#141d3d)}
-body{background:var(--page)}
-header{background:linear-gradient(135deg,#0d2fb8,#1240e0 60%,#2c5bff);padding:22px 16px 18px}
-header .sum{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-header .sum span{background:#ffffff22;border-radius:99px;padding:4px 12px;font-size:14px}
-header .sum b{font-family:"Space Grotesk",sans-serif;font-size:16px;margin-right:4px}
-#tabs{position:sticky;top:0;z-index:5;background:var(--page);padding:10px 0;margin:0 0 6px;gap:4px;overflow-x:auto;flex-wrap:nowrap;border-bottom:1px solid var(--line)}
-#tabs button{display:flex;align-items:center;gap:8px;border:0;background:transparent;font-weight:600;color:var(--mut);white-space:nowrap;border-radius:10px}
-#tabs button svg{width:20px;height:20px;flex:none}
-#tabs button[aria-pressed=true]{background:var(--blue);color:#fff}
-#tabs button:hover:not([aria-pressed=true]){background:var(--zone);color:var(--ink)}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;transition:border-color .15s}
-.stat[aria-pressed=true]{border:2px solid var(--blue);padding:13px 15px}
-.stat b{font-size:34px}
-.scroll{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px 12px}
-th{border-bottom:1px solid var(--line);padding:12px 8px;font-size:12px;text-transform:none}
-td{padding:12px 8px}
-tr.r:last-child td{border-bottom:0}
-tr.r:hover td{background:var(--zone)}
-.c{padding:3px 10px;font-size:13px}
-.c.ok{background:var(--okb)}.c.warn{background:var(--warnb)}.c.bad{background:var(--badb)}.c.mid{background:var(--midb)}
-.mod{display:inline-flex;gap:6px;align-items:center;background:var(--zone);border-radius:8px;padding:3px 8px;margin:2px 4px 2px 0;font-size:13px;color:var(--mut)}
-.mod b{color:var(--ink);font-weight:600}
-.mod i{font-style:normal;font-size:12px}
-.bar input{background:var(--card)}
-#cbar button{background:var(--card)}
-#cbar button[aria-pressed=true]{background:var(--blue);color:#fff}
-dialog{border-radius:16px}
-dialog h2{font-size:26px}
-.empty{background:var(--card);border:1px dashed var(--line);border-radius:12px}
-#rout ul{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 12px 12px 32px!important}
-@media(max-width:600px){.scroll{padding:0 12px}.stack tr{border-bottom:1px solid var(--line)}.stack tr:last-child{border-bottom:0}}
-#tabs button{flex:none}.c{white-space:nowrap}
-@media(max-width:600px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stat{padding:10px}.stat[aria-pressed=true]{padding:9px}.stat b{font-size:24px}.stat span{font-size:12px}}
+.act{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:8px}.act .del{margin-right:auto}
+.hist{grid-column:1/-1;font-size:13px;color:var(--mut);max-height:120px;overflow:auto;background:var(--zone);border-radius:10px;padding:10px}.hist:empty{display:none}
+#rout h3{margin:20px 0 8px;font-size:18px}
+#rout ul{margin:0;list-style:none;padding:0}#rout li{padding:12px 16px;border-bottom:1px solid var(--line)}#rout li:last-child{border-bottom:0}
+#login{min-height:100vh;display:grid;place-items:center;padding:24px}
+#login .panel{padding:32px;max-width:380px;text-align:center;display:grid;gap:14px}
+@media(max-width:860px){
+ .app{grid-template-columns:minmax(0,1fr)}
+ aside{position:fixed;inset:auto 0 0 0;height:auto;flex-direction:row;padding:6px 6px calc(6px + env(safe-area-inset-bottom));border-right:0;border-top:1px solid var(--line);z-index:10}
+ .logo,#sum,#ver{display:none}
+ #tabs{flex-direction:row;width:100%;justify-content:space-around}
+ #tabs button{flex-direction:column;gap:2px;font-size:11px;padding:6px 4px;min-height:52px;flex:1;text-align:center}
+ #tabs button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+ .main{padding:18px 14px 96px}
+ .stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stat{padding:10px 12px}.stat b{font-size:24px}.stat span{font-size:12px}
+}
+@container (max-width:720px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding:12px 14px;border-bottom:1px solid var(--line)}.stack tr:last-child{border-bottom:0}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
+@media(max-width:600px){dialog form{grid-template-columns:minmax(0,1fr)}#add span{display:none}}
+.panel.scroll{container-type:inline-size}.mod{white-space:nowrap}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
-<header><div class="w"><div><h1>Облік майстерні</h1><p>Дрони, модулі R2D2 і Starlink, витратний матеріал</p><div class="sum" id="sum"></div></div><button class="pri" id="add">+ Додати</button></div></header>
-<main class="w">
+<div class="app"><aside><div class="logo"><span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span><div><b>Облік майстерні</b><small>дрони · модулі · матеріал</small></div></div><div id="tabs"><button data-k="drone" aria-pressed="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="5" cy="5" r="3"/><circle cx="19" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="M7 7l3 3M17 7l-3 3M7 17l3-3M17 17l-3-3"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/></svg><span>Дрони</span></button><button data-k="r2" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><span>R2D2</span></button><button data-k="sl" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 10a8 8 0 0 0 10 10L4 10z"/><path d="M9 15l4-4M14 4a6 6 0 0 1 6 6M14 8a2 2 0 0 1 2 2"/></svg><span>Starlink</span></button><button data-k="stock" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/></svg><span>Витратний матеріал</span></button><button data-k="rep" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Звіти</span></button></div><div id="sum"></div><div id="ver">Версія 0.0.4</div></aside>
+<main class="main">
+<div class="top"><div><h1 id="title">Дрони</h1><p id="sub"></p></div><button class="pri" id="add"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>Додати</span></button></div>
 <div id="msg">Завантаження даних…</div>
-<div class="tabs" id="tabs"><button data-k="drone" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="5" cy="5" r="3"/><circle cx="19" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="M7 7l3 3M17 7l-3 3M7 17l3-3M17 17l-3-3"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/></svg><span>Дрони</span></button><button data-k="r2" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><span>R2D2</span></button><button data-k="sl" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 10a8 8 0 0 0 10 10L4 10z"/><path d="M9 15l4-4M14 4a6 6 0 0 1 6 6M14 8a2 2 0 0 1 2 2"/></svg><span>Starlink</span></button><button data-k="stock" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/></svg><span>Витратний матеріал</span></button><button data-k="rep" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Звіти</span></button></div>
-<section id="rep" hidden><div class="tabs" id="pbar"><button type="button" data-p="day" aria-pressed="true">За день</button><button type="button" data-p="week" aria-pressed="false">За тиждень</button><button type="button" data-p="month" aria-pressed="false">За місяць</button></div><div class="bar"><label class="sub" style="display:grid;gap:3px">З<input type="date" id="rf"></label><label class="sub" style="display:grid;gap:3px">По<input type="date" id="rt"></label><button id="rcopy" style="align-self:end">Копіювати звіт</button></div><div id="rout"></div><span class="note">Звіт складається з історії змін: що прийнято, що зроблено, що витрачено зі складу. <span id="rstart"></span> Його можна скопіювати й надіслати.</span></section>
+
+<section id="rep" hidden><div class="chips" id="pbar"><button type="button" data-p="day" aria-pressed="true">За день</button><button type="button" data-p="week" aria-pressed="false">За тиждень</button><button type="button" data-p="month" aria-pressed="false">За місяць</button></div><div class="bar"><label class="sub" style="display:grid;gap:3px">З<input type="date" id="rf"></label><label class="sub" style="display:grid;gap:3px">По<input type="date" id="rt"></label><button id="rcopy" style="align-self:end">Копіювати звіт</button></div><div id="rout"></div><span class="note">Звіт складається з історії змін: що прийнято, що зроблено, що витрачено зі складу. <span id="rstart"></span> Його можна скопіювати й надіслати.</span></section>
 <div id="lists"><div class="stats" id="stats"></div>
-<div class="tabs" id="cbar" hidden></div>
-<div class="bar"><input id="q" type="search" placeholder="Пошук: назва, серійний номер, модель, місце…" aria-label="Пошук"><button id="copy">Копіювати список</button></div>
+<div class="chips" id="cbar" hidden></div>
+<div class="bar"><div class="search"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Пошук: назва, серійний номер, модель, місце…" aria-label="Пошук"></div><button id="copy">Копіювати список</button></div>
 <p class="note" id="dhint" hidden style="margin:0 0 10px">Впишіть у пошук серійний номер R2D2 чи Starlink, і побачите, на якому дроні він стоїть. Модулі прив'язуються до дрона за номером борту у вкладках R2D2 і Starlink.</p>
-<div class="scroll"><table class="stack" id="tbl"><thead id="th"></thead><tbody id="rows"></tbody></table></div>
-<div class="empty" id="empty" hidden>Записів поки немає. Натисніть «Додати» або напишіть облік у чаті.</div>
-<span class="note">Натисніть на рядок, щоб змінити запис. Дані зберігаються на сервері й однакові на всіх пристроях. Версія 0.0.3.</span></div>
-</main>
+<div class="panel scroll" id="pnl"><table class="stack" id="tbl"><thead id="th"></thead><tbody id="rows"></tbody></table></div>
+<div class="empty panel" id="empty" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/></svg>Записів поки немає. Натисніть «Додати» або напишіть облік у чаті.</div>
+<span class="note">Натисніть на рядок, щоб змінити запис. Дані зберігаються на сервері й однакові на всіх пристроях.</span></div>
+</main></div>
 <dialog id="dlg"><form id="f" method="dialog">
 <h2 id="ft">Новий запис</h2>
 <div class="full" id="fields" style="display:grid;grid-template-columns:inherit;gap:10px;grid-column:1/-1"></div>
@@ -117,7 +118,7 @@ dialog h2{font-size:26px}
 <script>{
 const CATS=['Болти','Гайки','Шурупи','Клей','Кабелі','Конектори','Термоусадки'];
 const W=['r2','sl'],TL={r2:'R2D2',sl:'Starlink'};
-const VERSION='0.0.3';
+const VERSION='0.0.4';
 const START='';
 const STG=['Прийнято','Діагностика','Чекає запчастин','Ремонт / пайка','Налаштування','Готово','Видано'];
 const DS=['Справний','На ремонті','Не комплект','Списаний'],DSC=['ok','warn','mid','bad'];
@@ -142,7 +143,9 @@ const mods=d=>d.bort?W.flatMap(t=>data[t].filter(m=>bk(m.bort)===bk(d.bort)).map
 const low=it=>Number(it.qty)<=0?2:(it.min!==''&&it.min!=null&&Number(it.qty)<=Number(it.min))?1:0;
 function view(){
  const inW=W.reduce((n,t)=>n+data[t].filter(m=>[0,1,2,3,4].includes(st(m))).length,0),lowN=data.stock.filter(it=>low(it)).length;
- $('#sum').innerHTML=`<span><b>${data.drone.length}</b>дронів</span><span><b>${data.drone.filter(d=>ds(d)===1).length}</b>на ремонті</span><span><b>${inW}</b>модулів у роботі</span><span><b>${lowN}</b>матеріалу закінчується</span>`;
+ $('#sum').innerHTML=`<span>Дронів <b>${data.drone.length}</b></span><span>На ремонті <b>${data.drone.filter(d=>ds(d)===1).length}</b></span><span>Модулів у роботі <b>${inW}</b></span><span>Матеріалу мало <b>${lowN}</b></span>`;
+ const T={drone:['Дрони','Борти, їхній стан і встановлені модулі'],r2:['R2D2','Модулі R2 Defense за серійним номером'],sl:['Starlink','Термінали Starlink за серійним номером'],stock:['Витратний матеріал','Кріплення, клей, кабелі, термоусадка'],rep:['Звіти','Що зроблено за день, тиждень, місяць']}[tab];
+ $('#title').textContent=T[0];$('#sub').textContent=T[1];
  $('#rep').hidden=tab!=='rep';$('#lists').hidden=tab==='rep';$('#add').hidden=tab==='rep';
  if(tab==='rep'){rep();return}
  const q=$('#q').value.trim().toLowerCase(),all=data[tab];
@@ -175,7 +178,7 @@ function view(){
   W.includes(tab)?
   `<tr class="r" data-id="${esc(it.id)}" tabindex="0"><td><div class="nm">${esc(it.sn)}</div><div class="k">${esc([TL[tab],it.model,it.client].filter(Boolean).join(' · '))}</div></td><td><span class="c ${STC[st(it)]}">${STG[st(it)]}</span></td><td>${esc(it.issue)}${it.work?`<div class="sub">зроблено: ${esc(it.work)}</div>`:''}</td><td>${esc(it.bort)}</td><td class="n">${esc(fd(it.dateIn))}</td></tr>`:
   `<tr class="r" data-id="${esc(it.id)}" tabindex="0"><td><div class="nm">${esc(it.name)}${it.spec?` <span class="sub">· ${esc(it.spec)}</span>`:''}</div><div class="k">${esc(it.cat)}${it.sn?' · s/n '+esc(it.sn):''}</div></td><td class="n"><b class="${['','warn','bad'][low(it)]}">${esc(it.qty)} ${esc(it.unit)}</b>${it.min!=null&&it.min!==''?`<div class="k">мін. ${esc(it.min)}</div>`:''}<div class="pm"><button type="button" data-d="-1" aria-label="Мінус один">−1</button><button type="button" data-d="1" aria-label="Плюс один">+1</button></div></td><td>${esc(it.place)}</td><td class="sub">${esc(it.note)}</td></tr>`).join('');
- $('#empty').hidden=l.length>0;
+ $('#empty').hidden=l.length>0;$('#pnl').hidden=!l.length;
  $('#borts').innerHTML=data.drone.filter(d=>d.bort).map(d=>`<option value="${esc(d.bort)}">${esc(d.name)}</option>`).join('');
  $('#cats').innerHTML=[...new Set([...CATS,...data.stock.map(i=>i.cat).filter(Boolean)])].map(c=>`<option value="${esc(c)}">`).join('');
 }
@@ -252,7 +255,7 @@ function rep(){
  const S=[['Прийнято в роботу',acc],['Зроблено',done],['В процесі (були роботи)',work],['Витрачено матеріалу',out],['Надійшло матеріалу',inn],['Дрони: зміни',dr]];
  repText='Звіт майстерні за '+per+'\n'+S.filter(x=>x[1].length).map(([t,l])=>'\n'+t+' ('+l.length+'):\n'+l.map(x=>'• '+x).join('\n')).join('\n');
  const any=S.some(x=>x[1].length);
- $('#rout').innerHTML=`<h2 style="font-size:28px;margin:8px 0 12px">Звіт за ${esc(per)}</h2>`+(any?`<div class="stats">${S.map(([t,l])=>`<div class="stat" style="cursor:default"><b>${l.length}</b><span>${t}</span></div>`).join('')}</div>`+S.filter(x=>x[1].length).map(([t,l])=>`<h3 style="margin:16px 0 6px">${t}</h3><ul style="margin:0;padding-left:20px">${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join(''):'<div class="empty">За цей період змін немає.</div>');
+ $('#rout').innerHTML=`<h2 style="font-size:22px;margin:8px 0 12px">Звіт за ${esc(per)}</h2>`+(any?`<div class="stats">${S.map(([t,l])=>`<div class="stat" style="cursor:default"><b>${l.length}</b><span>${t}</span></div>`).join('')}</div>`+S.filter(x=>x[1].length).map(([t,l])=>`<h3 style="margin:16px 0 6px">${t}</h3><ul class="panel">${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join(''):'<div class="empty panel">За цей період змін немає.</div>');
 }
 $('#rcopy').onclick=async()=>{try{await navigator.clipboard.writeText(repText);$('#rcopy').textContent='Скопійовано'}catch{$('#rcopy').textContent='Не вдалося'}setTimeout(()=>$('#rcopy').textContent='Копіювати звіт',1500)};
 $('#copy').onclick=async()=>{const t=list.map(it=>tab==='drone'?`${it.name}${it.bort?' борт '+it.bort:''}${it.sn?' s/n '+it.sn:''} — ${DS[ds(it)]}${mods(it).map(x=>'; '+TL[x.t]+' '+x.m.sn).join('')}${it.other?'; '+it.other.replace(/\n/g,'; '):''}${it.loc?'; '+it.loc:''}`:W.includes(tab)?`${TL[tab]} s/n ${it.sn}${it.model?' '+it.model:''} — ${STG[st(it)]}${it.bort?', борт '+it.bort:''}${it.issue?': '+it.issue:''}`:`${it.name}${it.spec?' ('+it.spec+')':''}${it.sn?' s/n '+it.sn:''} — ${it.qty} ${it.unit}${it.place?', '+it.place:''}`).join('\n');try{await navigator.clipboard.writeText(t);$('#copy').textContent='Скопійовано'}catch{$('#copy').textContent='Не вдалося'}setTimeout(()=>$('#copy').textContent='Копіювати список',1500)};
