@@ -9,6 +9,7 @@
 --page:light-dark(#f6f6f3,#0d0e11);--card:light-dark(#fff,#16181d);--ink:light-dark(#1a1c21,#eceef2);--mut:light-dark(#686d7a,#9aa0ad);--line:light-dark(#e5e5e0,#272a31);--zone:light-dark(#f1f1ed,#1d2026);
 --acc:light-dark(#5b3df5,#a593ff);--accb:light-dark(#efebff,#221c45);
 --ok:light-dark(#18794e,#4cc38a);--okb:light-dark(#e6f4ec,#10261b);--warn:light-dark(#a35200,#f5a34a);--warnb:light-dark(#fdf0e1,#2a1d0c);--bad:light-dark(#c4320a,#ff8a6b);--badb:light-dark(#fce9e4,#2c140e);--mid:var(--acc);--midb:var(--accb)}
+:root[data-acc=violet]{--acc:light-dark(#5b3df5,#a593ff);--accb:light-dark(#efebff,#221c45)}:root[data-acc=blue]{--acc:light-dark(#1d5fd6,#7fb0ff);--accb:light-dark(#e7f0ff,#14233f)}:root[data-acc=teal]{--acc:light-dark(#0b7f7a,#4fd1c5);--accb:light-dark(#e0f5f3,#0f2826)}:root[data-acc=green]{--acc:light-dark(#2f7d32,#7fd383);--accb:light-dark(#e8f5e9,#15281a)}:root[data-acc=orange]{--acc:light-dark(#c2560c,#ffa05c);--accb:light-dark(#fdeee2,#2e1b0d)}:root[data-acc=red]{--acc:light-dark(#c62839,#ff8090);--accb:light-dark(#fde8eb,#2e1217)}:root[data-acc=pink]{--acc:light-dark(#c2257a,#ff85c4);--accb:light-dark(#fde7f2,#2e1222)}:root[data-acc=graphite]{--acc:light-dark(#33363d,#c9ccd3);--accb:light-dark(#ececee,#25272c)}.sw{display:inline-block;width:16px;height:16px;border-radius:50%;vertical-align:-3px;margin-right:6px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -136,6 +137,7 @@ dialog label{font-size:13px;color:var(--mut);display:grid;gap:4px}
 <section id="set" hidden style="display:grid;gap:14px;max-width:720px">
 <div class="panel" style="padding:16px;display:grid;gap:12px"><h3 style="font-size:18px">Вигляд</h3>
 <div><div class="sub" style="margin-bottom:6px">Тема</div><div class="chips" id="sTheme" style="margin:0"><button type="button" data-v="auto">Як у системі</button><button type="button" data-v="light">День</button><button type="button" data-v="dark">Ніч</button></div></div>
+<div><div class="sub" style="margin-bottom:6px">Колір</div><div class="chips" id="sAcc" style="margin:0"><button type="button" data-v="violet"><span class="sw" style="background:#5b3df5"></span>Фіолетовий</button><button type="button" data-v="blue"><span class="sw" style="background:#1d5fd6"></span>Синій</button><button type="button" data-v="teal"><span class="sw" style="background:#0b7f7a"></span>Бірюзовий</button><button type="button" data-v="green"><span class="sw" style="background:#2f7d32"></span>Зелений</button><button type="button" data-v="orange"><span class="sw" style="background:#c2560c"></span>Помаранчевий</button><button type="button" data-v="red"><span class="sw" style="background:#c62839"></span>Червоний</button><button type="button" data-v="pink"><span class="sw" style="background:#c2257a"></span>Рожевий</button><button type="button" data-v="graphite"><span class="sw" style="background:#33363d"></span>Графіт</button></div></div>
 <div><div class="sub" style="margin-bottom:6px">Розмір тексту</div><div class="chips" id="sSize" style="margin:0"><button type="button" data-v="1">Звичайний</button><button type="button" data-v="1.1">Більший</button><button type="button" data-v="1.2">Великий</button></div></div>
 <div><div class="sub" style="margin-bottom:6px">Вкладка при відкритті</div><div class="chips" id="sStart" style="margin:0"><button type="button" data-v="drone">Дрони</button><button type="button" data-v="r2">R2D2</button><button type="button" data-v="sl">Starlink</button><button type="button" data-v="stock">Матеріал</button></div></div></div>
 <div class="panel" id="sProfP" hidden style="padding:16px;display:grid;gap:10px"><h3 style="font-size:18px">Обліковий запис</h3><p class="sub" style="margin:0">У кожного запису свої дані на цьому пристрої.</p><div id="prof" class="chips" style="margin:0"></div></div>
@@ -165,7 +167,7 @@ const PROFS=[['vampir','Вампір'],['dji','DJI']];
 const prof=(()=>{try{const p=localStorage.getItem('oblik-profile');return PROFS.some(x=>x[0]===p)?p:'vampir'}catch(e){return'vampir'}})();
 const PREF=(()=>{try{return JSON.parse(localStorage.getItem('oblik-prefs')||'{}')}catch(e){return{}}})();
 const savePref=()=>{try{localStorage.setItem('oblik-prefs',JSON.stringify(PREF))}catch(e){}};
-function applyPref(){const r=document.documentElement;if(PREF.theme==='light'||PREF.theme==='dark')r.dataset.theme=PREF.theme;else if(!window.claude)delete r.dataset.theme;document.body.style.zoom=PREF.size&&PREF.size!=='1'?PREF.size:'';const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.body).backgroundColor}
+function applyPref(){const r=document.documentElement;if(PREF.acc&&PREF.acc!=='violet')r.dataset.acc=PREF.acc;else delete r.dataset.acc;if(PREF.theme==='light'||PREF.theme==='dark')r.dataset.theme=PREF.theme;else if(!window.claude)delete r.dataset.theme;document.body.style.zoom=PREF.size&&PREF.size!=='1'?PREF.size:'';const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.body).backgroundColor}
 const IC={
 drone:'<circle cx="5" cy="5" r="3"/><circle cx="19" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="M7.2 7.2l2.6 2.6M16.8 7.2l-2.6 2.6M7.2 16.8l2.6-2.6M16.8 16.8l-2.6-2.6"/><rect x="9" y="9" width="6" height="6" rx="1.5"/>',
 r2:'<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx=".5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
@@ -282,10 +284,10 @@ function open(it){
 const WT=['Діагностика','Ремонт / пайка','Налаштування','Встановлено','Знято','Тест / політ','Інше'],WTC=['mid','warn','warn','ok','bad','ok',''];
 function drawSet(){
  const mark=(id,v)=>{for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.v===v)};
- mark('#sTheme',PREF.theme||'auto');mark('#sSize',PREF.size||'1');mark('#sStart',PREF.start||'drone');$('#sVer').textContent=VERSION;
+ mark('#sTheme',PREF.theme||'auto');mark('#sAcc',PREF.acc||'violet');mark('#sSize',PREF.size||'1');mark('#sStart',PREF.start||'drone');$('#sVer').textContent=VERSION;
  if(prof==='dji')for(const b of $('#sStart').children)if(b.dataset.v==='r2'||b.dataset.v==='sl')b.hidden=true;
 }
-for(const [id,key] of [['#sTheme','theme'],['#sSize','size'],['#sStart','start']])$(id).addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;PREF[key]=b.dataset.v;savePref();applyPref();drawSet()});
+for(const [id,key] of [['#sTheme','theme'],['#sAcc','acc'],['#sSize','size'],['#sStart','start']])$(id).addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;PREF[key]=b.dataset.v;savePref();applyPref();drawSet()});
 function drawLog(it){
  $('#wtype').innerHTML=WT.map((t,i)=>`<option value="${i}">${t}</option>`).join('');
  const L=(it.log||[]).slice().reverse();
