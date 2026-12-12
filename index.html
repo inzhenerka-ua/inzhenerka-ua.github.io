@@ -94,7 +94,8 @@ dialog label{font-size:13px;color:var(--mut);display:grid;gap:4px}
 .panel.scroll{container-type:inline-size}.mod{white-space:nowrap}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
-<div class="app"><aside><div class="logo"><span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span><div><b>Облік майстерні</b><small>дрони · модулі · матеріал</small></div></div><div id="tabs"><button data-k="drone" aria-pressed="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="5" cy="5" r="3"/><circle cx="19" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="M7 7l3 3M17 7l-3 3M7 17l3-3M17 17l-3-3"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/></svg><span>Дрони</span></button><button data-k="r2" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><span>R2D2</span></button><button data-k="sl" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 10a8 8 0 0 0 10 10L4 10z"/><path d="M9 15l4-4M14 4a6 6 0 0 1 6 6M14 8a2 2 0 0 1 2 2"/></svg><span>Starlink</span></button><button data-k="stock" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/></svg><span>Витратний матеріал</span></button><button data-k="rep" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Звіти</span></button></div><div id="sum"></div><div id="ver">Версія 0.0.4</div></aside>
+<div id="login" hidden><div class="panel"><div class="logo" style="justify-content:center"><span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span></div><h2 style="font-size:26px">Облік майстерні</h2><p class="sub" style="margin:0">Увійдіть через Google, щоб бачити й вести облік.</p><button class="pri" id="gbtn" type="button">Увійти через Google</button><p class="bad" id="lerr" style="margin:0;font-size:14px"></p></div></div>
+<div class="app"><aside><div class="logo"><span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span><div><b>Облік майстерні</b><small>дрони · модулі · матеріал</small></div></div><div id="tabs"><button data-k="drone" aria-pressed="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="5" cy="5" r="3"/><circle cx="19" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="M7 7l3 3M17 7l-3 3M7 17l3-3M17 17l-3-3"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/></svg><span>Дрони</span></button><button data-k="r2" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><span>R2D2</span></button><button data-k="sl" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 10a8 8 0 0 0 10 10L4 10z"/><path d="M9 15l4-4M14 4a6 6 0 0 1 6 6M14 8a2 2 0 0 1 2 2"/></svg><span>Starlink</span></button><button data-k="stock" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/></svg><span>Витратний матеріал</span></button><button data-k="rep" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Звіти</span></button></div><div id="sum"></div><div id="who" hidden style="font-size:12px;color:var(--mut);padding:0 6px;display:grid;gap:6px"><span id="wmail" style="overflow:hidden;text-overflow:ellipsis"></span><button id="out" type="button" style="min-height:36px;font-size:13px">Вийти</button></div><div id="ver">Версія 0.0.5</div></aside>
 <main class="main">
 <div class="top"><div><h1 id="title">Дрони</h1><p id="sub"></p></div><button class="pri" id="add"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>Додати</span></button></div>
 <div id="msg">Завантаження даних…</div>
@@ -106,7 +107,7 @@ dialog label{font-size:13px;color:var(--mut);display:grid;gap:4px}
 <p class="note" id="dhint" hidden style="margin:0 0 10px">Впишіть у пошук серійний номер R2D2 чи Starlink, і побачите, на якому дроні він стоїть. Модулі прив'язуються до дрона за номером борту у вкладках R2D2 і Starlink.</p>
 <div class="panel scroll" id="pnl"><table class="stack" id="tbl"><thead id="th"></thead><tbody id="rows"></tbody></table></div>
 <div class="empty panel" id="empty" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/></svg>Записів поки немає. Натисніть «Додати» або напишіть облік у чаті.</div>
-<span class="note">Натисніть на рядок, щоб змінити запис. Дані зберігаються на сервері й однакові на всіх пристроях.</span></div>
+<span class="note">Натисніть на рядок, щоб змінити запис. Дані зберігаються в базі й однакові на всіх пристроях.</span></div>
 </main></div>
 <dialog id="dlg"><form id="f" method="dialog">
 <h2 id="ft">Новий запис</h2>
@@ -118,7 +119,7 @@ dialog label{font-size:13px;color:var(--mut);display:grid;gap:4px}
 <script>{
 const CATS=['Болти','Гайки','Шурупи','Клей','Кабелі','Конектори','Термоусадки'];
 const W=['r2','sl'],TL={r2:'R2D2',sl:'Starlink'};
-const VERSION='0.0.4';
+const VERSION='0.0.5';
 const START='';
 const STG=['Прийнято','Діагностика','Чекає запчастин','Ремонт / пайка','Налаштування','Готово','Видано'];
 const DS=['Справний','На ремонті','Не комплект','Списаний'],DSC=['ok','warn','mid','bad'];
@@ -261,10 +262,30 @@ $('#rcopy').onclick=async()=>{try{await navigator.clipboard.writeText(repText);$
 $('#copy').onclick=async()=>{const t=list.map(it=>tab==='drone'?`${it.name}${it.bort?' борт '+it.bort:''}${it.sn?' s/n '+it.sn:''} — ${DS[ds(it)]}${mods(it).map(x=>'; '+TL[x.t]+' '+x.m.sn).join('')}${it.other?'; '+it.other.replace(/\n/g,'; '):''}${it.loc?'; '+it.loc:''}`:W.includes(tab)?`${TL[tab]} s/n ${it.sn}${it.model?' '+it.model:''} — ${STG[st(it)]}${it.bort?', борт '+it.bort:''}${it.issue?': '+it.issue:''}`:`${it.name}${it.spec?' ('+it.spec+')':''}${it.sn?' s/n '+it.sn:''} — ${it.qty} ${it.unit}${it.place?', '+it.place:''}`).join('\n');try{await navigator.clipboard.writeText(t);$('#copy').textContent='Скопійовано'}catch{$('#copy').textContent='Не вдалося'}setTimeout(()=>$('#copy').textContent='Копіювати список',1500)};
 view();
 const tm=setTimeout(()=>{if(!cols.drone)$('#msg').textContent='Дані довго не завантажуються. Перевірте, що ви увійшли в claude.ai.'},10000);
-claude.use('db').then(db=>{
+let dbErr=0;
+const FB={apiKey:'AIzaSyAVgER9JFUhrV5qaZkSuuCFnO-QII_rXQg',authDomain:'oblik-maisterni-8fe6a.firebaseapp.com',projectId:'oblik-maisterni-8fe6a',storageBucket:'oblik-maisterni-8fe6a.firebasestorage.app',messagingSenderId:'181754741903',appId:'1:181754741903:web:e86eaae73e3f124146dcfa'};
+const loadJs=u=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=()=>no(new Error('не завантажився '+u));document.head.appendChild(e)});
+async function fbDB(){
+ const b='https://www.gstatic.com/firebasejs/10.14.1/';
+ await loadJs(b+'firebase-app-compat.js');await loadJs(b+'firebase-auth-compat.js');await loadJs(b+'firebase-firestore-compat.js');
+ firebase.initializeApp(FB);
+ const auth=firebase.auth();
+ let user=await new Promise(r=>{const un=auth.onAuthStateChanged(u=>{un();r(u)})});
+ clearTimeout(tm);$('#msg').textContent='';
+ if(!user){
+  $('#login').hidden=false;$('.app').hidden=true;
+  user=await new Promise(r=>{$('#gbtn').onclick=async()=>{$('#lerr').textContent='';try{const c=await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());r(c.user)}catch(e){$('#lerr').textContent='Не вдалося увійти: '+(e.message||e)}}});
+  $('#login').hidden=true;$('.app').hidden=false;
+ }
+ $('#who').hidden=false;$('#wmail').textContent=user.email||'';
+ $('#out').onclick=async()=>{await auth.signOut();location.reload()};
+ const fs=firebase.firestore();
+ return{collection:n=>({onSnapshot:(cb,err)=>fs.collection(n).onSnapshot(q=>cb({docs:q.docs.map(d=>({id:d.id,data:()=>d.data()}))}),e=>err(e.code==='permission-denied'?new Error('у акаунта '+(user.email||'')+' немає доступу до бази'):e)),doc:id=>({set:d=>fs.collection(n).doc(id).set(d),delete:()=>fs.collection(n).doc(id).delete()})})};
+}
+(window.claude&&window.claude.use?claude.use('db'):fbDB().catch(e=>{$('#msg').textContent='Помилка підключення: '+(e.message||e);return null})).then(db=>{
  if(!db){clearTimeout(tm);$('#msg').textContent='База даних недоступна в цьому перегляді. Увійдіть у claude.ai, щоб бачити й змінювати облік.';return}
  for(const k of ['dev','stock','drone','r2','sl']){cols[k]=db.collection({dev:'devices',stock:'stock',drone:'drones',r2:'r2d2',sl:'starlink'}[k]);
-  cols[k].onSnapshot(s=>{clearTimeout(tm);data[k]=s.docs.map(d=>({...d.data(),id:d.id}));$('#msg').textContent='';view()},err=>{clearTimeout(tm);$('#msg').textContent='Помилка завантаження: '+(err?.message||err)})}
+  cols[k].onSnapshot(s=>{clearTimeout(tm);data[k]=s.docs.map(d=>({...d.data(),id:d.id}));if(!dbErr)$('#msg').textContent='';view()},err=>{clearTimeout(tm);dbErr=1;$('#msg').textContent='Помилка завантаження: '+(err?.message||err)})}
 });
 }</script>
 </body></html>
