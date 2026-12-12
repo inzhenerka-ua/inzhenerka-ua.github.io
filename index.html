@@ -169,7 +169,7 @@ const GR=[['В роботі','warn',[1,3,4]],['Очікує','mid',[0,2]],['Зр
 const STC=['mid','mid','bad','warn','warn','ok',''];
 const F={
  dev:[['name','Прилад','text','full','напр. Блок живлення 12В'],['model','Модель','text','',''],['sn','Серійний номер','text','',''],['client','Чий / від кого','text','',''],['dateIn','Дата прийому','date','',''],['stage','Етап','stage','',''],['issue','Несправність','area','full','що не працює'],['work','Що зроблено','area','full','заміна, пайка, налаштування'],['note','Примітка','area','full','']],
- drone:[['name','Дрон / позначення','text','','напр. Вампір №7'],['bort','Номер борту','text','','напр. SFVPR1000'],['ds','Стан','dst','',''],['other','Інше встановлене','area','full','інші модулі: серійний номер, по одному в рядку'],['loc','Де / у кого','text','full',''],['note','Примітка','area','full','']],
+ drone:[['name','Назва борту','text','','напр. Вампір №7'],['bort','Номер борту','text','','напр. SFVPR1000']],
 
  r2:[['sn','Серійний номер','text','','серійний номер модуля'],['model','Модель / версія','text','','напр. Gen3'],['bort','Встановлено на борт','bort','','напр. SFVPR1000'],['stage','Етап','stage','',''],['client','Від кого','text','',''],['dateIn','Дата прийому','date','',''],['issue','Несправність','area','full','що не працює'],['work','Що зроблено','area','full','заміна, пайка, налаштування'],['note','Примітка','area','full','']],
  stock:[['name','Назва','text','full','напр. Конектор RJ45'],['cat','Категорія','cat','','напр. конектори, резистори'],['spec','Номінал / модель','text','','напр. 10 кОм, 0805'],['sn','Серійні номери','text','full','якщо є, через кому'],['qty','Кількість','num','',''],['unit','Одиниця','unit','',''],['min','Мінімальний залишок','num','','коли купувати'],['place','Де лежить','text','','напр. касета 3'],['note','Примітка','area','full','']]};
@@ -186,8 +186,8 @@ const mods=d=>d.bort?W.flatMap(t=>data[t].filter(m=>bk(m.bort)===bk(d.bort)).map
 const low=it=>Number(it.qty)<=0?2:(it.min!==''&&it.min!=null&&Number(it.qty)<=Number(it.min))?1:0;
 function view(){
  const inW=W.reduce((n,t)=>n+data[t].filter(m=>[0,1,2,3,4].includes(st(m))).length,0),lowN=data.stock.filter(it=>low(it)).length;
- $('#sum').innerHTML=`<span>Дронів <b>${data.drone.length}</b></span><span>На ремонті <b>${data.drone.filter(d=>ds(d)===1).length}</b></span>${prof==='dji'?'':`<span>Модулів у роботі <b>${inW}</b></span>`}<span>Матеріалу мало <b>${lowN}</b></span>`;
- const T={drone:['Дрони',prof==='dji'?'Дрони DJI, їхній стан і що встановлено':'Борти, їхній стан і встановлені модулі'],r2:['R2D2','Модулі R2 Defense за серійним номером'],sl:['Starlink','Термінали Starlink за серійним номером'],stock:['Витратний матеріал','Кріплення, клей, кабелі, термоусадка'],rep:['Звіти','Що зроблено за день, тиждень, місяць'],set:['Налаштування','Вигляд, обліковий запис, резервна копія']}[tab];
+ $('#sum').innerHTML=`<span>Дронів <b>${data.drone.length}</b></span><span>Робіт сьогодні <b>${data.drone.reduce((n,d)=>n+(d.log||[]).filter(e=>e.d===today()).length,0)}</b></span>${prof==='dji'?'':`<span>Модулів у роботі <b>${inW}</b></span>`}<span>Матеріалу мало <b>${lowN}</b></span>`;
+ const T={drone:['Дрони',prof==='dji'?'Дрони DJI і остання робота':'Борти, встановлені модулі й остання робота'],r2:['R2D2','Модулі R2 Defense за серійним номером'],sl:['Starlink','Термінали Starlink за серійним номером'],stock:['Витратний матеріал','Кріплення, клей, кабелі, термоусадка'],rep:['Звіти','Що зроблено за день, тиждень, місяць'],set:['Налаштування','Вигляд, обліковий запис, резервна копія']}[tab];
  $('#title').textContent=T[0];$('#sub').textContent=T[1];
  $('#rep').hidden=tab!=='rep';$('#set').hidden=tab!=='set';$('#lists').hidden=tab==='rep'||tab==='set';$('#add').hidden=tab==='rep'||tab==='set';
  if(tab==='rep'){rep();return}
@@ -201,10 +201,10 @@ function view(){
   l=all.filter(it=>GR[grp][2].includes(st(it)));
   $('#th').innerHTML='<tr><th>'+TL[tab]+'</th><th>Етап</th><th>Несправність / зроблено</th><th>Борт</th><th>Прийнято</th></tr>';
  }else if(tab==='drone'){
-  const cnt=DS.map((_,i)=>all.filter(it=>ds(it)===i).length);
-  $('#stats').innerHTML=`<button class="stat" data-c="-1" aria-pressed="${sf<0}"><b>${all.length}</b><span>Усього дронів</span></button>`+DS.map((c,i)=>`<button class="stat" data-c="${i}" aria-pressed="${sf===i}"><b class="${DSC[i]}">${cnt[i]}</b><span>${c}</span></button>`).join('');
-  if(sf>=0)l=all.filter(it=>ds(it)===sf);
-  $('#th').innerHTML='<tr><th>Дрон</th><th>Стан</th><th>Встановлено</th><th>Де / у кого</th></tr>';
+  const td=today(),wt=all.filter(it=>(it.log||[]).some(e=>e.d===td)).length,mc=all.reduce((n,d)=>n+mods(d).length,0);
+  $('#stats').innerHTML=`<button class="stat" data-c="-1" aria-pressed="${sf<0}"><b>${all.length}</b><span>Усього бортів</span></button><button class="stat" data-c="1" aria-pressed="${sf===1}"><b class="warn">${wt}</b><span>Була робота сьогодні</span></button>`+(prof==='dji'?'':`<div class="stat" style="cursor:default"><b class="mid">${mc}</b><span>Модулів встановлено</span></div>`);
+  if(sf===1)l=all.filter(it=>(it.log||[]).some(e=>e.d===td));
+  $('#th').innerHTML='<tr><th>Борт</th><th>Встановлено</th><th>Остання робота</th></tr>';
  }else{
   const c1=all.filter(it=>low(it)===1).length,c2=all.filter(it=>low(it)===2).length;
   $('#stats').innerHTML=`<button class="stat" data-c="-1" aria-pressed="${sf<0}"><b>${all.length}</b><span>Позицій на складі</span></button><button class="stat" data-c="1" aria-pressed="${sf===1}"><b class="warn">${c1}</b><span>Закінчуються</span></button><button class="stat" data-c="2" aria-pressed="${sf===2}"><b class="bad">${c2}</b><span>Немає в наявності</span></button>`;
@@ -218,7 +218,7 @@ function view(){
  l=l.slice().sort(tab==='drone'?(a,b)=>(a.name||'').localeCompare(b.name||'','uk',{numeric:true}):W.includes(tab)?(a,b)=>st(a)-st(b)||(a.dateIn||'').localeCompare(b.dateIn||''):(a,b)=>(a.cat||'').localeCompare(b.cat||'','uk')||(a.name||'').localeCompare(b.name||'','uk'));
  list=l;
  $('#rows').innerHTML=l.map(it=>tab==='drone'?
-  `<tr class="r" data-id="${esc(it.id)}" tabindex="0"><td><div class="row">${th('drone',DSC[ds(it)])}<div><div class="nm">${esc(it.name)}</div><div class="k">${esc([it.bort&&'борт '+it.bort,it.sn&&'s/n '+it.sn,it.model].filter(Boolean).join(' · '))}</div></div></div></td><td><span class="c ${DSC[ds(it)]}">${DS[ds(it)]}</span></td><td class="sub">${mods(it).map(x=>`<span class="mod">${TL[x.t]} <b>${esc(x.m.sn)}</b>${st(x.m)<5?` <i class="warn">${STG[st(x.m)]}</i>`:''}</span>`).join('')}${it.other?`<div style="white-space:pre-line">${esc(it.other)}</div>`:''}</td><td>${esc(it.loc)}</td></tr>`:
+  `<tr class="r" data-id="${esc(it.id)}" tabindex="0"><td><div class="row">${th('drone',(it.log||[]).length?WTC[it.log[it.log.length-1].t]:'')}<div><div class="nm">${esc(it.name)}</div><div class="k">${esc(it.bort||'')}</div></div></div></td><td class="sub">${mods(it).map(x=>`<span class="mod">${TL[x.t]} <b>${esc(x.m.sn)}</b>${st(x.m)<5?` <i class="warn">${STG[st(x.m)]}</i>`:''}</span>`).join('')}${it.other?`<div style="white-space:pre-line">${esc(it.other)}</div>`:''}</td><td>${(()=>{const e=(it.log||[])[(it.log||[]).length-1];return e?`<span class="c ${WTC[e.t]||''}">${WT[e.t]||'Інше'}</span><div class="sub" style="margin-top:4px">${esc(e.x)}</div><div class="k">${esc(fd(e.d))}</div>`:'<span class="sub">—</span>'})()}</td></tr>`:
   W.includes(tab)?
   `<tr class="r" data-id="${esc(it.id)}" tabindex="0"><td><div class="row">${th(tab,STC[st(it)])}<div><div class="nm">${esc(it.sn)}</div><div class="k">${esc([TL[tab],it.model,it.client].filter(Boolean).join(' · '))}</div></div></div></td><td><span class="c ${STC[st(it)]}">${STG[st(it)]}</span></td><td>${esc(it.issue)}${it.work?`<div class="sub">зроблено: ${esc(it.work)}</div>`:''}</td><td>${esc(it.bort)}</td><td class="n">${esc(fd(it.dateIn))}</td></tr>`:
   `<tr class="r" data-id="${esc(it.id)}" tabindex="0"><td><div class="row">${th(CATI[it.cat]||'box',['','warn','bad'][low(it)])}<div><div class="nm">${esc(it.name)}${it.spec?` <span class="sub">· ${esc(it.spec)}</span>`:''}</div><div class="k">${esc(it.cat)}${it.sn?' · s/n '+esc(it.sn):''}</div></div></div></td><td class="n"><b class="${['','warn','bad'][low(it)]}">${esc(it.qty)} ${esc(it.unit)}</b>${it.min!=null&&it.min!==''?`<div class="k">мін. ${esc(it.min)}</div>`:''}<div class="pm"><button type="button" data-d="-1" aria-label="Мінус один">−1</button><button type="button" data-d="1" aria-label="Плюс один">+1</button></div></td><td>${esc(it.place)}</td><td class="sub">${esc(it.note)}</td></tr>`).join('');
@@ -272,7 +272,7 @@ $('#f').addEventListener('submit',async e=>{
  e.preventDefault();if(!cols[tab]){$('#msg').textContent='Збереження недоступне: база не підключена.';return}
  const f=e.target,old0=data[tab].find(i=>i.id===editId),d={};
  if(old0)for(const k in old0)if(!['id','hist','upd'].includes(k))d[k]=old0[k];
- if(!old0&&tab==='drone'){d.ds=0;d.log=[]}
+ if(!old0&&tab==='drone'){d.log=[]}
  for(const [k,,t] of FL){const v=f[k].value.trim();d[k]=(t==='num'||t==='stage'||t==='dst')?(v===''?'':Number(v)):v}
  if(!d[F[tab][0][0]])return;
  const old=data[tab].find(i=>i.id===editId);
@@ -331,7 +331,7 @@ function rep(){
  $('#rout').innerHTML=`<h2 style="font-size:22px;margin:8px 0 12px">Звіт за ${esc(per)}</h2>`+(any?`<div class="stats">${S.map(([t,l])=>`<div class="stat" style="cursor:default"><b>${l.length}</b><span>${t}</span></div>`).join('')}</div>`+S.filter(x=>x[1].length).map(([t,l])=>`<h3 style="margin:16px 0 6px">${t}</h3><ul class="panel">${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join(''):'<div class="empty panel">За цей період змін немає.</div>');
 }
 $('#rcopy').onclick=async()=>{try{await navigator.clipboard.writeText(repText);$('#rcopy').textContent='Скопійовано'}catch{$('#rcopy').textContent='Не вдалося'}setTimeout(()=>$('#rcopy').textContent='Копіювати звіт',1500)};
-$('#copy').onclick=async()=>{const t=list.map(it=>tab==='drone'?`${it.name}${it.bort?' борт '+it.bort:''}${it.sn?' s/n '+it.sn:''} — ${DS[ds(it)]}${mods(it).map(x=>'; '+TL[x.t]+' '+x.m.sn).join('')}${it.other?'; '+it.other.replace(/\n/g,'; '):''}${it.loc?'; '+it.loc:''}`:W.includes(tab)?`${TL[tab]} s/n ${it.sn}${it.model?' '+it.model:''} — ${STG[st(it)]}${it.bort?', борт '+it.bort:''}${it.issue?': '+it.issue:''}`:`${it.name}${it.spec?' ('+it.spec+')':''}${it.sn?' s/n '+it.sn:''} — ${it.qty} ${it.unit}${it.place?', '+it.place:''}`).join('\n');try{await navigator.clipboard.writeText(t);$('#copy').textContent='Скопійовано'}catch{$('#copy').textContent='Не вдалося'}setTimeout(()=>$('#copy').textContent='Копіювати список',1500)};
+$('#copy').onclick=async()=>{const t=list.map(it=>tab==='drone'?`${it.name}${it.bort?' — '+it.bort:''}${mods(it).map(x=>'; '+TL[x.t]+' '+x.m.sn).join('')}${(it.log||[]).length?'; останнє: '+(WT[it.log[it.log.length-1].t]||'')+' — '+it.log[it.log.length-1].x:''}`:W.includes(tab)?`${TL[tab]} s/n ${it.sn}${it.model?' '+it.model:''} — ${STG[st(it)]}${it.bort?', борт '+it.bort:''}${it.issue?': '+it.issue:''}`:`${it.name}${it.spec?' ('+it.spec+')':''}${it.sn?' s/n '+it.sn:''} — ${it.qty} ${it.unit}${it.place?', '+it.place:''}`).join('\n');try{await navigator.clipboard.writeText(t);$('#copy').textContent='Скопійовано'}catch{$('#copy').textContent='Не вдалося'}setTimeout(()=>$('#copy').textContent='Копіювати список',1500)};
 applyPref();
 if(PREF.start&&PREF.start!=='drone'&&!(prof==='dji'&&['r2','sl'].includes(PREF.start))){tab=PREF.start;for(const x of $('#tabs').children)x.setAttribute('aria-pressed',x.dataset.k===tab)}
 view();
