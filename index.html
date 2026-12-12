@@ -78,6 +78,9 @@ dialog label{font-size:13px;color:var(--mut);display:grid;gap:4px}
 .hist{grid-column:1/-1;font-size:13px;color:var(--mut);max-height:120px;overflow:auto;background:var(--zone);border-radius:10px;padding:10px}.hist:empty{display:none}
 #rout h3{margin:20px 0 8px;font-size:18px}
 #rout ul{margin:0;list-style:none;padding:0}#rout li{padding:12px 16px;border-bottom:1px solid var(--line)}#rout li:last-child{border-bottom:0}
+.th{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--zone);color:var(--mut)}.th.ok{background:var(--okb);color:var(--ok)}.th.warn{background:var(--warnb);color:var(--warn)}.th.bad{background:var(--badb);color:var(--bad)}.th.mid{background:var(--accb);color:var(--acc)}
+.row{display:flex;gap:12px;align-items:flex-start}
+.chips button svg.i{width:16px;height:16px;margin-right:6px;vertical-align:-3px}
 #login{min-height:100vh;display:grid;place-items:center;padding:24px}
 #login .panel{padding:32px;max-width:380px;text-align:center;display:grid;gap:14px}
 @media(max-width:860px){
@@ -135,6 +138,29 @@ const prof=(()=>{try{const p=localStorage.getItem('oblik-profile');return PROFS.
 const PREF=(()=>{try{return JSON.parse(localStorage.getItem('oblik-prefs')||'{}')}catch(e){return{}}})();
 const savePref=()=>{try{localStorage.setItem('oblik-prefs',JSON.stringify(PREF))}catch(e){}};
 function applyPref(){const r=document.documentElement;if(PREF.theme==='light'||PREF.theme==='dark')r.dataset.theme=PREF.theme;else if(!window.claude)delete r.dataset.theme;document.body.style.zoom=PREF.size&&PREF.size!=='1'?PREF.size:'';const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.body).backgroundColor}
+const IC={
+drone:'<circle cx="5" cy="5" r="3"/><circle cx="19" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="M7.2 7.2l2.6 2.6M16.8 7.2l-2.6 2.6M7.2 16.8l2.6-2.6M16.8 16.8l-2.6-2.6"/><rect x="9" y="9" width="6" height="6" rx="1.5"/>',
+r2:'<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx=".5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
+sl:'<rect x="3" y="4" width="14" height="10" rx="1.5" transform="rotate(-15 10 9)"/><path d="M11 14.5V20M7 20h8"/><path d="M18 3a4 4 0 0 1 3 3M17.5 6a1.5 1.5 0 0 1 1 1"/>',
+box:'<path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/>',
+bolt:'<path d="M8 3h8l2 3-2 3H8L6 6z"/><path d="M10 9v12M14 9v12M10 12h4M10 15h4M10 18h4"/>',
+nut:'<path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5z"/><circle cx="12" cy="12" r="3.5"/>',
+screw:'<path d="M7 3h10v3H7z"/><path d="M12 6v15M9 9l6 2M9 12l6 2M9 15l6 2"/>',
+glue:'<path d="M8 21h8V10l-2-3h-4l-2 3z"/><path d="M10 7V4h4v3M11 4V2h2v2"/><path d="M8 14h8"/>',
+cable:'<path d="M3 17c4 0 4-10 9-10s5 10 9 10"/><rect x="1" y="15" width="4" height="5" rx="1"/><rect x="19" y="15" width="4" height="5" rx="1"/>',
+plug:'<rect x="6" y="8" width="12" height="9" rx="1.5"/><path d="M9 17v4M15 17v4M9 8V5h6v3M9.5 11h1M13.5 11h1"/>',
+tube:'<rect x="3" y="9" width="18" height="6" rx="3"/><path d="M7 9v6M11 9v6"/>',
+diag:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M8 10.5h5M10.5 8v5"/>',
+fix:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',
+tune:'<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
+plus:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
+minus:'<circle cx="12" cy="12" r="9"/><path d="M8 12h8"/>',
+fly:'<path d="M2 16l20-8-9 13-2-6z"/><path d="M11 15l11-7"/>',
+note:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h5"/>'};
+const svg=(k,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${IC[k]||IC.box}</svg>`;
+const CATI={'Болти':'bolt','Гайки':'nut','Шурупи':'screw','Клей':'glue','Кабелі':'cable','Конектори':'plug','Термоусадки':'tube'};
+const WTI=['diag','fix','tune','plus','minus','fly','note'];
+const th=(k,c)=>`<span class="th ${c||''}">${svg(k)}</span>`;
 const VERSION='0.0.9';
 const START='';
 const STG=['Прийнято','Діагностика','Чекає запчастин','Ремонт / пайка','Налаштування','Готово','Видано'];
@@ -183,7 +209,7 @@ function view(){
   const c1=all.filter(it=>low(it)===1).length,c2=all.filter(it=>low(it)===2).length;
   $('#stats').innerHTML=`<button class="stat" data-c="-1" aria-pressed="${sf<0}"><b>${all.length}</b><span>Позицій на складі</span></button><button class="stat" data-c="1" aria-pressed="${sf===1}"><b class="warn">${c1}</b><span>Закінчуються</span></button><button class="stat" data-c="2" aria-pressed="${sf===2}"><b class="bad">${c2}</b><span>Немає в наявності</span></button>`;
   const cs=[...new Set([...CATS,...all.map(i=>i.cat).filter(Boolean)])];
-  $('#cbar').innerHTML=['',...cs].map(c=>`<button type="button" data-cat="${esc(c)}" aria-pressed="${cat===c}">${c?esc(c)+' ('+all.filter(i=>i.cat===c).length+')':'Усі категорії'}</button>`).join('');
+  $('#cbar').innerHTML=['',...cs].map(c=>`<button type="button" data-cat="${esc(c)}" aria-pressed="${cat===c}">${c?svg(CATI[c]||'box')+esc(c)+' ('+all.filter(i=>i.cat===c).length+')':'Усі категорії'}</button>`).join('');
   if(sf>0)l=l.filter(it=>low(it)===sf);
   if(cat)l=l.filter(it=>it.cat===cat);
   $('#th').innerHTML='<tr><th>Назва</th><th>К-сть</th><th>Де лежить</th><th>Примітка</th></tr>';
@@ -192,11 +218,11 @@ function view(){
  l=l.slice().sort(tab==='drone'?(a,b)=>(a.name||'').localeCompare(b.name||'','uk',{numeric:true}):W.includes(tab)?(a,b)=>st(a)-st(b)||(a.dateIn||'').localeCompare(b.dateIn||''):(a,b)=>(a.cat||'').localeCompare(b.cat||'','uk')||(a.name||'').localeCompare(b.name||'','uk'));
  list=l;
  $('#rows').innerHTML=l.map(it=>tab==='drone'?
-  `<tr class="r" data-id="${esc(it.id)}" tabindex="0"><td><div class="nm">${esc(it.name)}</div><div class="k">${esc([it.bort&&'борт '+it.bort,it.sn&&'s/n '+it.sn,it.model].filter(Boolean).join(' · '))}</div></td><td><span class="c ${DSC[ds(it)]}">${DS[ds(it)]}</span></td><td class="sub">${mods(it).map(x=>`<span class="mod">${TL[x.t]} <b>${esc(x.m.sn)}</b>${st(x.m)<5?` <i class="warn">${STG[st(x.m)]}</i>`:''}</span>`).join('')}${it.other?`<div style="white-space:pre-line">${esc(it.other)}</div>`:''}</td><td>${esc(it.loc)}</td></tr>`:
+  `<tr class="r" data-id="${esc(it.id)}" tabindex="0"><td><div class="row">${th('drone',DSC[ds(it)])}<div><div class="nm">${esc(it.name)}</div><div class="k">${esc([it.bort&&'борт '+it.bort,it.sn&&'s/n '+it.sn,it.model].filter(Boolean).join(' · '))}</div></div></div></td><td><span class="c ${DSC[ds(it)]}">${DS[ds(it)]}</span></td><td class="sub">${mods(it).map(x=>`<span class="mod">${TL[x.t]} <b>${esc(x.m.sn)}</b>${st(x.m)<5?` <i class="warn">${STG[st(x.m)]}</i>`:''}</span>`).join('')}${it.other?`<div style="white-space:pre-line">${esc(it.other)}</div>`:''}</td><td>${esc(it.loc)}</td></tr>`:
   W.includes(tab)?
-  `<tr class="r" data-id="${esc(it.id)}" tabindex="0"><td><div class="nm">${esc(it.sn)}</div><div class="k">${esc([TL[tab],it.model,it.client].filter(Boolean).join(' · '))}</div></td><td><span class="c ${STC[st(it)]}">${STG[st(it)]}</span></td><td>${esc(it.issue)}${it.work?`<div class="sub">зроблено: ${esc(it.work)}</div>`:''}</td><td>${esc(it.bort)}</td><td class="n">${esc(fd(it.dateIn))}</td></tr>`:
-  `<tr class="r" data-id="${esc(it.id)}" tabindex="0"><td><div class="nm">${esc(it.name)}${it.spec?` <span class="sub">· ${esc(it.spec)}</span>`:''}</div><div class="k">${esc(it.cat)}${it.sn?' · s/n '+esc(it.sn):''}</div></td><td class="n"><b class="${['','warn','bad'][low(it)]}">${esc(it.qty)} ${esc(it.unit)}</b>${it.min!=null&&it.min!==''?`<div class="k">мін. ${esc(it.min)}</div>`:''}<div class="pm"><button type="button" data-d="-1" aria-label="Мінус один">−1</button><button type="button" data-d="1" aria-label="Плюс один">+1</button></div></td><td>${esc(it.place)}</td><td class="sub">${esc(it.note)}</td></tr>`).join('');
- $('#empty').hidden=l.length>0;$('#pnl').hidden=!l.length;
+  `<tr class="r" data-id="${esc(it.id)}" tabindex="0"><td><div class="row">${th(tab,STC[st(it)])}<div><div class="nm">${esc(it.sn)}</div><div class="k">${esc([TL[tab],it.model,it.client].filter(Boolean).join(' · '))}</div></div></div></td><td><span class="c ${STC[st(it)]}">${STG[st(it)]}</span></td><td>${esc(it.issue)}${it.work?`<div class="sub">зроблено: ${esc(it.work)}</div>`:''}</td><td>${esc(it.bort)}</td><td class="n">${esc(fd(it.dateIn))}</td></tr>`:
+  `<tr class="r" data-id="${esc(it.id)}" tabindex="0"><td><div class="row">${th(CATI[it.cat]||'box',['','warn','bad'][low(it)])}<div><div class="nm">${esc(it.name)}${it.spec?` <span class="sub">· ${esc(it.spec)}</span>`:''}</div><div class="k">${esc(it.cat)}${it.sn?' · s/n '+esc(it.sn):''}</div></div></div></td><td class="n"><b class="${['','warn','bad'][low(it)]}">${esc(it.qty)} ${esc(it.unit)}</b>${it.min!=null&&it.min!==''?`<div class="k">мін. ${esc(it.min)}</div>`:''}<div class="pm"><button type="button" data-d="-1" aria-label="Мінус один">−1</button><button type="button" data-d="1" aria-label="Плюс один">+1</button></div></td><td>${esc(it.place)}</td><td class="sub">${esc(it.note)}</td></tr>`).join('');
+ $('#empty').hidden=l.length>0;if(!l.length)$('#empty').innerHTML=`<span class="th" style="width:64px;height:64px;margin:0 auto 10px;border-radius:18px">${svg({drone:'drone',r2:'r2',sl:'sl',stock:'box'}[tab]||'box').replace('class="i "','style="width:34px;height:34px"')}</span>${q?'Нічого не знайдено.':({drone:'Дронів ще немає. Натисніть «Додати», впишіть назву й номер борту.',r2:'Модулів R2D2 ще немає.',sl:'Терміналів Starlink ще немає.',stock:'Матеріалу ще немає.'}[tab]||'Записів немає.')}`;$('#pnl').hidden=!l.length;
  $('#borts').innerHTML=data.drone.filter(d=>d.bort).map(d=>`<option value="${esc(d.bort)}">${esc(d.name)}</option>`).join('');
  $('#cats').innerHTML=[...new Set([...CATS,...data.stock.map(i=>i.cat).filter(Boolean)])].map(c=>`<option value="${esc(c)}">`).join('');
 }
@@ -227,7 +253,7 @@ for(const [id,key] of [['#sTheme','theme'],['#sSize','size'],['#sStart','start']
 function drawLog(it){
  $('#wtype').innerHTML=WT.map((t,i)=>`<option value="${i}">${t}</option>`).join('');
  const L=(it.log||[]).slice().reverse();
- $('#wl').innerHTML=L.length?L.map(e=>`<div style="display:flex;gap:8px;align-items:baseline;font-size:14px"><span class="k" style="flex:none;width:5.5em">${esc(fd(e.d))}</span><span class="c ${WTC[e.t]||''}" style="flex:none">${WT[e.t]||'Інше'}</span><span>${esc(e.x)}</span></div>`).join(''):'<span class="sub">Записів ще немає. Після діагностики чи роботи додайте, що зроблено.</span>';
+ $('#wl').innerHTML=L.length?L.map(e=>`<div style="display:flex;gap:8px;align-items:baseline;font-size:14px"><span class="k" style="flex:none;width:5.5em">${esc(fd(e.d))}</span><span class="c ${WTC[e.t]||''}" style="flex:none;display:inline-flex;gap:4px;align-items:center">${svg(WTI[e.t]||'note','').replace('class="i "','style="width:14px;height:14px"')}${WT[e.t]||'Інше'}</span><span>${esc(e.x)}</span></div>`).join(''):'<span class="sub">Записів ще немає. Після діагностики чи роботи додайте, що зроблено.</span>';
 }
 $('#wadd').onclick=async()=>{
  const it=data.drone.find(i=>i.id===editId);const x=$('#wtext').value.trim();if(!it||!x)return;
