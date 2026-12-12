@@ -10,6 +10,16 @@
 --acc:light-dark(#5b3df5,#a593ff);--accb:light-dark(#efebff,#221c45);
 --ok:light-dark(#18794e,#4cc38a);--okb:light-dark(#e6f4ec,#10261b);--warn:light-dark(#a35200,#f5a34a);--warnb:light-dark(#fdf0e1,#2a1d0c);--bad:light-dark(#c4320a,#ff8a6b);--badb:light-dark(#fce9e4,#2c140e);--mid:var(--acc);--midb:var(--accb)}
 :root[data-acc=violet]{--acc:light-dark(#5b3df5,#a593ff);--accb:light-dark(#efebff,#221c45)}:root[data-acc=blue]{--acc:light-dark(#1d5fd6,#7fb0ff);--accb:light-dark(#e7f0ff,#14233f)}:root[data-acc=teal]{--acc:light-dark(#0b7f7a,#4fd1c5);--accb:light-dark(#e0f5f3,#0f2826)}:root[data-acc=green]{--acc:light-dark(#2f7d32,#7fd383);--accb:light-dark(#e8f5e9,#15281a)}:root[data-acc=orange]{--acc:light-dark(#c2560c,#ffa05c);--accb:light-dark(#fdeee2,#2e1b0d)}:root[data-acc=red]{--acc:light-dark(#c62839,#ff8090);--accb:light-dark(#fde8eb,#2e1217)}:root[data-acc=pink]{--acc:light-dark(#c2257a,#ff85c4);--accb:light-dark(#fde7f2,#2e1222)}:root[data-acc=graphite]{--acc:light-dark(#33363d,#c9ccd3);--accb:light-dark(#ececee,#25272c)}.sw{display:inline-block;width:16px;height:16px;border-radius:50%;vertical-align:-3px;margin-right:6px}
+.mrow{display:flex;gap:8px;align-items:center;font-size:14px;padding:6px 0;border-bottom:1px dashed var(--line)}.mrow:last-child{border-bottom:0}.mrow b{flex:1}.mrow button{min-height:34px;font-size:13px;padding:0 12px}
+.ib{flex:none;min-width:44px;padding:0;display:grid;place-items:center}.ib svg{width:20px;height:20px}
+.lph{width:56px;height:56px;object-fit:cover;border-radius:10px;cursor:pointer;flex:none;background:var(--zone)}
+#phv,#scd{border:0;padding:0;background:#000;width:100vw;height:100dvh;max-width:none;max-height:none;border-radius:0}#phv img{width:100%;height:100%;object-fit:contain}#phv button,#scd button{position:fixed;top:14px;right:14px;z-index:2}
+#scd video{width:100%;height:100%;object-fit:cover}#scd .fr{position:fixed;left:10%;right:10%;top:38%;height:22%;border:3px solid #fff;border-radius:16px;box-shadow:0 0 0 100vmax #0006}#scd p{position:fixed;left:0;right:0;bottom:40px;text-align:center;color:#fff;margin:0;padding:0 20px}
+#printv{display:none}
+@media print{@page{size:A4;margin:14mm}html,body{background:#fff!important;color:#000!important;zoom:1!important}body>*:not(#printv){display:none!important}#printv{display:block;font:11pt/1.45 Inter,system-ui,sans-serif;color:#000}
+#printv h1{font:600 20pt/1.2 "Space Grotesk",sans-serif;margin:0 0 2mm}#printv .pm{color:#555;margin:0 0 6mm;display:block}#printv h2{font:600 13pt/1.3 "Space Grotesk",sans-serif;margin:5mm 0 2mm;padding-bottom:1mm;border-bottom:2px solid #000;break-after:avoid}
+#printv table{width:100%;border-collapse:collapse}#printv td,#printv th{border:1px solid #bbb;padding:1.2mm 2.4mm;text-align:left;vertical-align:top}#printv th{background:#eee}#printv tr{break-inside:avoid}#printv td.n{width:9mm;text-align:right;color:#555}
+#printv .sg{display:flex;gap:16mm;margin-top:10mm;break-inside:avoid}#printv .sg span{flex:1;border-top:1px solid #000;padding-top:1mm;color:#555;font-size:9pt}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -133,7 +143,7 @@ dialog label{font-size:13px;color:var(--mut);display:grid;gap:4px}
 <div class="top"><div><h1 id="title">Дрони</h1><p id="sub"></p></div><button class="pri" id="add"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>Додати</span></button></div>
 <div id="msg">Завантаження даних…</div>
 
-<section id="rep" hidden><div class="days" id="days"></div><div class="chips" id="pbar"><button type="button" data-p="day" aria-pressed="true">За день</button><button type="button" data-p="week" aria-pressed="false">За тиждень</button><button type="button" data-p="month" aria-pressed="false">За місяць</button></div><div class="bar"><label class="sub" style="display:grid;gap:3px">З<input type="date" id="rf"></label><label class="sub" style="display:grid;gap:3px">По<input type="date" id="rt"></label><button id="rcopy" style="align-self:end">Копіювати звіт</button><button id="rshare" class="pri" style="align-self:end">Надіслати звіт</button></div><div id="rout"></div><span class="note">Звіт складається з історії змін: що прийнято, що зроблено, що витрачено зі складу. <span id="rstart"></span> Його можна скопіювати й надіслати.</span></section>
+<section id="rep" hidden><div class="days" id="days"></div><div class="chips" id="pbar"><button type="button" data-p="day" aria-pressed="true">За день</button><button type="button" data-p="week" aria-pressed="false">За тиждень</button><button type="button" data-p="month" aria-pressed="false">За місяць</button></div><div class="bar"><label class="sub" style="display:grid;gap:3px">З<input type="date" id="rf"></label><label class="sub" style="display:grid;gap:3px">По<input type="date" id="rt"></label><button id="rcopy" style="align-self:end">Копіювати звіт</button><button id="rshare" class="pri" style="align-self:end">Надіслати звіт</button><button id="rpdf" style="align-self:end">Звіт PDF</button></div><div id="rout"></div><span class="note">Звіт складається з історії змін: що прийнято, що зроблено, що витрачено зі складу. <span id="rstart"></span> Його можна скопіювати й надіслати.</span></section>
 <section id="set" hidden style="display:grid;gap:14px;max-width:720px">
 <div class="panel" style="padding:16px;display:grid;gap:12px"><h3 style="font-size:18px">Вигляд</h3>
 <div><div class="sub" style="margin-bottom:6px">Тема</div><div class="chips" id="sTheme" style="margin:0"><button type="button" data-v="auto">Як у системі</button><button type="button" data-v="light">День</button><button type="button" data-v="dark">Ніч</button></div></div>
@@ -146,7 +156,7 @@ dialog label{font-size:13px;color:var(--mut);display:grid;gap:4px}
 </section>
 <div id="lists"><div class="stats" id="stats"></div>
 <div class="chips" id="cbar" hidden></div>
-<div class="bar"><div class="search"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Пошук…" aria-label="Пошук"></div><button id="copy">Копіювати список</button></div>
+<div class="bar"><div class="search"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Пошук…" aria-label="Пошук"></div><button type="button" class="ib" id="qscan" aria-label="Сканувати серійний номер"></button><button id="copy">Копіювати список</button></div>
 <p class="note" id="dhint" hidden style="margin:0 0 10px">Впишіть у пошук серійний номер R2D2 чи Starlink, і побачите, на якому дроні він стоїть. Модулі прив'язуються до дрона за номером борту у вкладках R2D2 і Starlink.</p>
 <div id="grid" hidden></div><div class="panel scroll" id="pnl"><table class="stack" id="tbl"><thead id="th"></thead><tbody id="rows"></tbody></table></div>
 <div class="empty panel" id="empty" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/></svg>Записів поки немає. Натисніть «Додати» або напишіть облік у чаті.</div>
@@ -155,10 +165,13 @@ dialog label{font-size:13px;color:var(--mut);display:grid;gap:4px}
 <dialog id="dlg"><form id="f" method="dialog">
 <div class="dh"><button type="button" id="back" aria-label="Назад">‹</button><h2 id="ft">Новий запис</h2></div><div id="dav" hidden></div>
 <div class="full" id="fields" style="display:grid;grid-template-columns:inherit;gap:10px;grid-column:1/-1"></div>
-<div class="full" id="wlog" hidden style="display:grid;gap:8px;border-top:1px solid var(--line);padding-top:12px"><b style="font-size:15px">Журнал робіт</b><div id="wl" style="display:grid;gap:6px;max-height:220px;overflow:auto"></div><div style="display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:8px"><select id="wtype" aria-label="Тип запису"></select><input id="wtext" placeholder="що знайдено / зроблено / поставлено" aria-label="Опис"></div><div style="display:grid;grid-template-columns:minmax(0,1fr) 5.5em;gap:8px"><select id="wmat" aria-label="Витратний матеріал"></select><input id="wqty" type="number" min="1" step="1" inputmode="numeric" placeholder="к-сть" aria-label="Кількість"></div><button type="button" id="wadd">+ Додати в журнал</button></div>
+<div class="full" id="wmod" hidden style="display:grid;gap:8px;border-top:1px solid var(--line);padding-top:12px"><b style="font-size:15px">Модулі на борту</b><div id="ml"></div><div style="display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:8px"><select id="mt" aria-label="Що ставимо"><option value="r2">R2D2</option><option value="sl">Starlink</option></select><input id="msn" list="freemods" placeholder="серійний номер" aria-label="Серійний номер модуля" autocomplete="off"><button type="button" class="ib" id="mscan" aria-label="Сканувати"></button></div><button type="button" id="madd">+ Поставити на борт</button><datalist id="freemods"></datalist></div>
+<div class="full" id="wlog" hidden style="display:grid;gap:8px;border-top:1px solid var(--line);padding-top:12px"><b style="font-size:15px">Журнал робіт</b><div id="wl" style="display:grid;gap:6px;max-height:220px;overflow:auto"></div><div style="display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:8px"><select id="wtype" aria-label="Тип запису"></select><input id="wtext" placeholder="що знайдено / зроблено / поставлено" aria-label="Опис"></div><div style="display:grid;grid-template-columns:minmax(0,1fr) 5.5em;gap:8px"><select id="wmat" aria-label="Витратний матеріал"></select><input id="wqty" type="number" min="1" step="1" inputmode="numeric" placeholder="к-сть" aria-label="Кількість"></div><div id="wpv" hidden style="display:flex;gap:8px;align-items:center"><img id="wpimg" class="lph" alt="Фото"><span class="sub" style="flex:1">Фото додасться до запису</span><button type="button" id="wpx" style="min-height:34px">Прибрати</button></div><div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px"><label class="ib" id="wpl" style="border:1px solid var(--line);border-radius:10px;min-height:44px;cursor:pointer;padding:0 14px;display:flex;gap:6px;align-items:center;font-size:14px"><input type="file" id="wph" accept="image/*" hidden>Фото</label><button type="button" id="wadd">+ Додати в журнал</button></div></div>
 <div class="hist" id="hist"></div>
 <div class="act"><button type="button" class="del" id="del" hidden>Видалити</button><button type="button" id="cancel">Скасувати</button><button type="submit" class="pri" id="save">Зберегти</button></div>
 </form></dialog><div id="toast" hidden><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><span id="tmsg">Збережено</span></div></div>
+<dialog id="phv"><button type="button" id="phx">Закрити</button><img id="phimg" alt="Фото"></dialog><dialog id="scd"><button type="button" id="scx">Скасувати</button><video id="scv" playsinline muted></video><div class="fr"></div><p id="scm">Наведіть камеру на штрихкод або QR</p></dialog>
+<div id="printv"></div>
 <datalist id="cats"></datalist><datalist id="borts"></datalist><datalist id="units"><option>шт</option><option>м</option><option>г</option><option>кг</option><option>л</option><option>уп</option><option>компл</option></datalist>
 <script>{
 const CATS=['Болти','Гайки','Шурупи','Клей','Кабелі','Конектори','Термоусадки'];
@@ -169,6 +182,8 @@ const PREF=(()=>{try{return JSON.parse(localStorage.getItem('oblik-prefs')||'{}'
 const savePref=()=>{try{localStorage.setItem('oblik-prefs',JSON.stringify(PREF))}catch(e){}};
 function applyPref(){const r=document.documentElement;if(PREF.acc&&PREF.acc!=='violet')r.dataset.acc=PREF.acc;else delete r.dataset.acc;if(PREF.theme==='light'||PREF.theme==='dark')r.dataset.theme=PREF.theme;else if(!window.claude)delete r.dataset.theme;document.body.style.zoom=PREF.size&&PREF.size!=='1'?PREF.size:'';const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.body).backgroundColor}
 const IC={
+cam:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+scan:'<path d="M3 7V4h3M18 4h3v3M21 17v3h-3M6 20H3v-3"/><path d="M7 8v8M10 8v8M13 8v8M16 8v8"/>',
 drone:'<circle cx="5" cy="5" r="3"/><circle cx="19" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="M7.2 7.2l2.6 2.6M16.8 7.2l-2.6 2.6M7.2 16.8l2.6-2.6M16.8 16.8l-2.6-2.6"/><rect x="9" y="9" width="6" height="6" rx="1.5"/>',
 r2:'<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx=".5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
 sl:'<rect x="3" y="4" width="14" height="10" rx="1.5" transform="rotate(-15 10 9)"/><path d="M11 14.5V20M7 20h8"/><path d="M18 3a4 4 0 0 1 3 3M17.5 6a1.5 1.5 0 0 1 1 1"/>',
@@ -191,7 +206,7 @@ const svg=(k,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" fill="none" stroke=
 const CATI={'Болти':'bolt','Гайки':'nut','Шурупи':'screw','Клей':'glue','Кабелі':'cable','Конектори':'plug','Термоусадки':'tube'};
 const WTI=['diag','fix','tune','plus','minus','fly','note'];
 const th=(k,c)=>`<span class="th ${c||''}">${svg(k)}</span>`;
-const VERSION='0.0.9';
+const VERSION='1.1';
 const START='';
 const STG=['Прийнято','Діагностика','Чекає запчастин','Ремонт / пайка','Налаштування','Готово','Видано'];
 const DS=['Справний','На ремонті','Не комплект','Списаний'],DSC=['ok','warn','mid','bad'];
@@ -266,7 +281,7 @@ function view(){
 function input([k,lab,t,cl,ph],i){
  const p=ph?` placeholder="${ph}"`:'';
  const el=t==='area'?`<textarea name="${k}" rows="2"${p}></textarea>`:t==='dst'?`<select name="${k}">${DS.map((s,i)=>`<option value="${i}">${s}</option>`).join('')}</select>`:t==='stage'?`<select name="${k}">${STG.map((s,i)=>`<option value="${i}">${s}</option>`).join('')}</select>`:t==='num'?`<input name="${k}" type="number" min="0" step="any"${p}>`:t==='date'?`<input name="${k}" type="date">`:`<input name="${k}"${t==='cat'?' list="cats"':t==='unit'?' list="units"':''}${t==='bort'?' list="borts"':''}${i===0?' required':''}${p}>`;
- return `<label class="${cl}">${lab}${el}</label>`;
+ return k==='sn'?`<label class="${cl}">${lab}<span style="display:flex;gap:6px">${el}<button type="button" class="ib scanb" aria-label="Сканувати">${svg('scan')}</button></span></label>`:`<label class="${cl}">${lab}${el}</label>`;
 }
 function open(it){
  editId=it?it.id:null;delArm=false;$('#del').textContent='Видалити';$('#del').hidden=!it;
@@ -277,6 +292,7 @@ function open(it){
  for(const [k] of FL)f[k].value=it?.[k]??'';
  $('#dav').hidden=!it||!['drone','r2','sl'].includes(tab);if(it&&!$('#dav').hidden){const nm=tab==='drone'?it.name:it.sn,sub=tab==='drone'?(it.bort||''):(TL[tab]+(it.bort?' · борт '+it.bort:''));$('#dav').innerHTML=`<span class="av mid">${svg(tab)}</span><b style="font-size:18px">${esc(nm)}</b><span class="sub">${esc(sub)}</span>`}
  $('#wlog').hidden=!(it&&tab==='drone');if(it&&tab==='drone')drawLog(it);
+ $('#wmod').hidden=!(it&&tab==='drone'&&prof!=='dji');if(!$('#wmod').hidden)drawMods(it);
  if(!it){if(W.includes(tab)){f.dateIn.value=today();f.stage.value=GR[grp][2][0]}else if(tab==='stock'){f.unit.value='шт';f.qty.value=1;f.cat.value=cat}}
  $('#hist').innerHTML=(it?.hist||[]).slice().reverse().map(h=>`<div>${esc(fd(h.d))} — ${esc(h.t)}</div>`).join('');
  $('#dlg').showModal();if(!it||tab!=='drone')f[F[tab][0][0]].focus();
@@ -290,21 +306,73 @@ function drawSet(){
 for(const [id,key] of [['#sTheme','theme'],['#sAcc','acc'],['#sSize','size'],['#sStart','start']])$(id).addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;PREF[key]=b.dataset.v;savePref();applyPref();drawSet()});
 function drawLog(it){
  $('#wtype').innerHTML=WT.map((t,i)=>`<option value="${i}">${t}</option>`).join('');
+ clearPend();
  $('#wmat').innerHTML='<option value="">Матеріал зі складу (не обов\'язково)</option>'+data.stock.slice().sort((a,b)=>String(a.name).localeCompare(String(b.name),'uk')).map(m=>`<option value="${esc(m.id)}">${esc(m.name)}${m.spec?' '+esc(m.spec):''} — є ${esc(m.qty??0)} ${esc(m.unit||'шт')}</option>`).join('');$('#wqty').value='';
  const L=(it.log||[]).slice().reverse();
- $('#wl').innerHTML=L.length?L.map(e=>`<div style="display:flex;gap:8px;align-items:baseline;font-size:14px"><span class="k" style="flex:none;width:5.5em">${esc(fd(e.d))}</span><span class="c ${WTC[e.t]||''}" style="flex:none;display:inline-flex;gap:4px;align-items:center">${svg(WTI[e.t]||'note','').replace('class="i "','style="width:14px;height:14px"')}${WT[e.t]||'Інше'}</span><span>${esc(e.x)}</span></div>`).join(''):'<span class="sub">Записів ще немає. Після діагностики чи роботи додайте, що зроблено.</span>';
+ $('#wl').innerHTML=L.length?L.map(e=>`<div style="display:flex;gap:8px;align-items:center;font-size:14px"><span class="k" style="flex:none;width:5.5em">${esc(fd(e.d))}</span><span class="c ${WTC[e.t]||''}" style="flex:none;display:inline-flex;gap:4px;align-items:center">${svg(WTI[e.t]||'note','').replace('class="i "','style="width:14px;height:14px"')}${WT[e.t]||'Інше'}</span><span style="flex:1">${esc(e.x)}</span>${e.p?`<img class="lph" data-p="${esc(e.p)}" alt="Фото">`:''}</div>`).join(''):'<span class="sub">Записів ще немає. Після діагностики чи роботи додайте, що зроблено.</span>';loadThumbs($('#wl'));
 }
 $('#wadd').onclick=async()=>{
  const it=data.drone.find(i=>i.id===editId);let x=$('#wtext').value.trim();if(!it)return;
  const mat=data.stock.find(m=>m.id===$('#wmat').value),mq=Math.max(0,Math.round(Number($('#wqty').value)||0))||(mat?1:0);
  if(mat){const used=(mat.name+(mat.spec?' '+mat.spec:''))+' × '+mq+' '+(mat.unit||'шт');x=x?x+' (витрачено: '+used+')':'Витрачено: '+used}
- if(!x)return;
- const t=Number($('#wtype').value),{id,...old}=it,d={...old,log:[...(it.log||[]),{d:today(),t,x,...(mat?{m:mat.id,q:mq}:{})}]};delete d.hist;delete d.upd;
+ if(!x&&pend)x='Фото';if(!x)return;
+ let pid='';if(pend){pid='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);try{await putPhoto(pid,pend)}catch(err){$('#msg').textContent='Фото не збереглось: '+(err?.message||err);pid=''}}
+ const t=Number($('#wtype').value),{id,...old}=it,d={...old,log:[...(it.log||[]),{d:today(),t,x,...(mat?{m:mat.id,q:mq}:{}),...(pid?{p:pid}:{})}]};delete d.hist;delete d.upd;
  $('#wadd').disabled=true;
  try{if(mat){const {id:mid,...mo}=mat,md={...mo,qty:Math.max(0,(Number(mat.qty)||0)-mq)};delete md.hist;delete md.upd;const t0=tab;tab='stock';const pr=save(mid,md,mat);tab=t0;await pr;const mh=md.hist;mh[mh.length-1].t='на борт '+(it.bort||it.name)+': −'+mq;await cols.stock.doc(mid).set(md)}
- await save(id,d,it);const h=d.hist;h[h.length-1].t='журнал: '+WT[t]+' — '+x;await cols.drone.doc(id).set(d);$('#wtext').value='';drawLog(d);toast(mat?'Додано, списано зі складу':'Додано в журнал')}catch(err){$('#msg').textContent='Не вдалося зберегти: '+(err?.message||err)}
+ await save(id,d,it);const h=d.hist;h[h.length-1].t='журнал: '+WT[t]+' — '+x;await cols.drone.doc(id).set(d);$('#wtext').value='';drawLog(d);patch('drone',id,d);toast(mat?'Додано, списано зі складу':'Додано в журнал')}catch(err){$('#msg').textContent='Не вдалося зберегти: '+(err?.message||err)}
  $('#wadd').disabled=false;
 };
+// ---- модулі на борту
+const patch=(t,id,d)=>{const i=data[t].findIndex(x=>x.id===id);if(i>=0)data[t][i]={id,...d};else data[t].push({id,...d})};
+async function saveAs(t,id,d,old){const t0=tab;tab=t;let pr;try{pr=save(id,d,old)}finally{tab=t0}await pr;patch(t,id,d)}
+async function addLog(it,t,x){const {id,...old}=it,d={...old,log:[...(it.log||[]),{d:today(),t,x}]};delete d.hist;delete d.upd;await saveAs('drone',id,d,it);const h=d.hist;h[h.length-1].t='журнал: '+WT[t]+' — '+x;await cols.drone.doc(id).set(d);patch('drone',id,d);return data.drone.find(i=>i.id===id)}
+function drawMods(it){
+ const m=mods(it);$('#mscan').innerHTML=svg('scan');
+ $('#ml').innerHTML=!it.bort?'<span class="sub">Спершу впишіть номер борту і збережіть.</span>':m.length?m.map(({t,m})=>`<div class="mrow"><span class="th mid" style="width:34px;height:34px">${svg(t)}</span><b>${TL[t]} ${esc(m.sn)}</b><button type="button" class="del" data-t="${t}" data-mid="${esc(m.id)}">Зняти</button></div>`).join(''):'<span class="sub">Модулів не встановлено.</span>';
+ $('#madd').disabled=!it.bort;fillFree();
+}
+function fillFree(){const t=$('#mt').value;$('#freemods').innerHTML=data[t].filter(m=>!m.bort).map(m=>`<option value="${esc(m.sn)}">${esc(STG[st(m)])}</option>`).join('')}
+$('#mt').onchange=fillFree;
+$('#ml').addEventListener('click',async e=>{const b=e.target.closest('button[data-mid]');if(!b)return;const it=data.drone.find(i=>i.id===editId),t=b.dataset.t,m=data[t].find(x=>x.id===b.dataset.mid);if(!it||!m)return;
+ b.disabled=true;try{const {id,...o}=m,d={...o,bort:''};delete d.hist;delete d.upd;await saveAs(t,id,d,m);const n=await addLog(it,4,TL[t]+' '+m.sn);drawMods(n);drawLog(n);toast('Знято з борту')}catch(err){$('#msg').textContent='Не вдалося: '+(err?.message||err);b.disabled=false}});
+$('#madd').onclick=async()=>{const it=data.drone.find(i=>i.id===editId),t=$('#mt').value,sn=$('#msn').value.trim();if(!it||!it.bort||!sn)return;
+ const m=data[t].find(x=>bk(x.sn)===bk(sn));if(m&&bk(m.bort)===bk(it.bort)){toast('Вже стоїть на цьому борту');return}
+ $('#madd').disabled=true;
+ try{let note='';if(m){const {id,...o}=m,d={...o,bort:it.bort};delete d.hist;delete d.upd;if(m.bort)note=' (знято з борту '+m.bort+')';await saveAs(t,id,d,m)}
+  else{const d={};for(const [k] of F[t])d[k]='';Object.assign(d,{sn,bort:it.bort,stage:5,dateIn:today(),note:'додано при встановленні на борт '+it.bort});await saveAs(t,(t==='r2'?'r':'l')+Date.now().toString(36)+Math.random().toString(36).slice(2,6),d,null)}
+  const n=await addLog(it,3,TL[t]+' '+sn+note);$('#msn').value='';drawMods(n);drawLog(n);toast('Поставлено на борт')}catch(err){$('#msg').textContent='Не вдалося: '+(err?.message||err)}
+ $('#madd').disabled=false};
+// ---- фото (зберігаються на пристрої, в IndexedDB)
+let PDBp=null;const pdb=()=>PDBp||(PDBp=new Promise((ok,no)=>{const r=indexedDB.open('oblik-photos',1);r.onupgradeneeded=()=>r.result.createObjectStore('p');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}));
+const ptx=async(m,f)=>{const db=await pdb();return new Promise((ok,no)=>{const tx=db.transaction('p',m),q=f(tx.objectStore('p'));tx.oncomplete=()=>ok(q?.result);tx.onerror=()=>no(tx.error)})};
+const putPhoto=(id,b)=>ptx('readwrite',s=>s.put(b,id)),getPhoto=id=>ptx('readonly',s=>s.get(id));
+async function shrink(f){const im=await createImageBitmap(f),k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return new Promise(ok=>c.toBlob(ok,'image/jpeg',.72))}
+let pend=null;const clearPend=()=>{pend=null;$('#wpv').hidden=true;if($('#wpimg').src.startsWith('blob:'))URL.revokeObjectURL($('#wpimg').src)};
+$('#wpl').insertAdjacentHTML('afterbegin',svg('cam'));
+$('#wph').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{pend=await shrink(f);$('#wpimg').src=URL.createObjectURL(pend);$('#wpv').hidden=false}catch(err){$('#msg').textContent='Не вдалося відкрити фото'}};
+$('#wpx').onclick=clearPend;
+async function loadThumbs(el){for(const im of el.querySelectorAll('img[data-p]')){try{const b=await getPhoto(im.dataset.p);if(b)im.src=URL.createObjectURL(b);else im.alt='немає фото'}catch(e){}}}
+$('#wl').addEventListener('click',e=>{const im=e.target.closest('img[data-p]');if(!im||!im.src)return;$('#phimg').src=im.src;$('#phv').showModal()});
+$('#phx').onclick=()=>$('#phv').close();
+// ---- сканер штрихкодів / QR
+let DET=null,scT=null,scS=null,scTo=null;
+async function detector(){if(DET)return DET;
+ if('BarcodeDetector' in window){try{const f=await BarcodeDetector.getSupportedFormats();if(f.length)return DET=new BarcodeDetector()}catch(e){}}
+ if(!window.BarcodeDetectionAPI)await loadJs('lib/barcode-detector.js');
+ const w=new URL('lib/zxing_reader.wasm',location.href).href;BarcodeDetectionAPI.setZXingModuleOverrides({locateFile:(p,pre)=>p.endsWith('.wasm')?w:pre+p});
+ return DET=new BarcodeDetectionAPI.BarcodeDetector()}
+function stopScan(){clearTimeout(scT);if(scS)for(const t of scS.getTracks())t.stop();scS=null;if($('#scd').open)$('#scd').close()}
+async function scan(target){scTo=target;$('#scm').textContent='Наведіть камеру на штрихкод або QR';$('#scd').showModal();
+ try{const [d,st]=await Promise.all([detector(),navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280}},audio:false})]);
+  if(!$('#scd').open){for(const t of st.getTracks())t.stop();return}
+  scS=st;const v=$('#scv');v.srcObject=st;await v.play();
+  const tick=async()=>{if(!scS)return;try{const r=await d.detect(v);const c=r.find(x=>x.rawValue);if(c){const val=c.rawValue.trim();stopScan();scTo.value=val;scTo.dispatchEvent(new Event('input',{bubbles:true}));toast('Зчитано: '+val);return}}catch(e){}scT=setTimeout(tick,180)};tick()}
+ catch(err){$('#scm').textContent=(err?.name==='NotAllowedError'?'Немає дозволу на камеру. Дозвольте камеру для цього сайту в налаштуваннях браузера.':'Камера недоступна: '+(err?.message||err))}}
+$('#scx').onclick=stopScan;$('#scd').addEventListener('close',stopScan);
+$('#qscan').innerHTML=svg('scan');$('#qscan').onclick=()=>scan($('#q'));
+$('#mscan').onclick=()=>scan($('#msn'));
+$('#fields').addEventListener('click',e=>{const b=e.target.closest('.scanb');if(b)scan(b.parentElement.querySelector('input'))});
 function diff(a,b){const o=[];for(const [k,lab] of F[tab]){let x=a[k]??'',y=b[k]??'';if(k==='stage'){x=STG[st(a)];y=STG[st(b)]}if(k==='ds'){x=DS[ds(a)];y=DS[ds(b)]}if(String(x)!==String(y))o.push(lab.toLowerCase()+': '+(x===''?'—':x)+' → '+(y===''?'—':y))}return o.join('; ')}
 async function save(id,d,old){
  const c={};if(old){for(const [k] of F[tab])if(String(old[k]??'')!==String(d[k]??''))c[k]=[old[k]??'',d[k]??'']}else{c._new=1;if('qty' in d)c.qty=[0,d.qty]}
@@ -344,15 +412,15 @@ $('#q').addEventListener('input',view);
 if(prof==='dji'&&!window.claude){for(const k of ['r2','sl'])document.querySelector(`#tabs [data-k=${k}]`).hidden=true}
 $('#prof').innerHTML=PROFS.map(([k,l])=>`<button type="button" data-p="${k}" aria-pressed="${k===prof}">${l}</button>`).join('');
 $('#prof').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b||b.dataset.p===prof)return;try{localStorage.setItem('oblik-profile',b.dataset.p)}catch(err){}location.reload()});
-$('#bsave').onclick=()=>{if(!LDB)return;const b=new Blob([JSON.stringify(LDB.dump(),null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='oblik-'+prof+'-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
-$('#bload').onchange=async e=>{const f=e.target.files[0];if(!f||!LDB)return;try{const o=JSON.parse(await f.text());if(o.app!=='oblik-maisterni')throw new Error('це не файл обліку');LDB.load(o);$('#msg').textContent='Дані відновлено з файлу '+f.name}catch(err){$('#msg').textContent='Не вдалося відновити: '+(err.message||err)}e.target.value=''};
+$('#bsave').onclick=async()=>{if(!LDB)return;const o=LDB.dump();o.photos={};for(const dr of o.drones?Object.values(o.drones):[])for(const e of dr.log||[])if(e.p){try{const b=await getPhoto(e.p);if(b)o.photos[e.p]=await new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result);r.readAsDataURL(b)})}catch(x){}}const b=new Blob([JSON.stringify(o,null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='oblik-'+prof+'-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+$('#bload').onchange=async e=>{const f=e.target.files[0];if(!f||!LDB)return;try{const o=JSON.parse(await f.text());if(o.app!=='oblik-maisterni')throw new Error('це не файл обліку');LDB.load(o);for(const [k,u] of Object.entries(o.photos||{})){try{await putPhoto(k,await (await fetch(u)).blob())}catch(x){}}$('#msg').textContent='Дані відновлено з файлу '+f.name}catch(err){$('#msg').textContent='Не вдалося відновити: '+(err.message||err)}e.target.value=''};
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 function setP(p){const d=new Date(),f=new Date(d);if(p==='week')f.setDate(d.getDate()-((d.getDay()+6)%7));if(p==='month')f.setDate(1);$('#rf').value=ymd(f);$('#rt').value=ymd(d);for(const b of $('#pbar').children)b.setAttribute('aria-pressed',b.dataset.p===p)}
 setP('day');
 $('#pbar').addEventListener('click',e=>{const b=e.target.closest('button');if(b){setP(b.dataset.p);view()}});
 $('#rf').addEventListener('change',()=>{for(const b of $('#pbar').children)b.setAttribute('aria-pressed',false);view()});$('#rt').addEventListener('change',()=>{for(const b of $('#pbar').children)b.setAttribute('aria-pressed',false);view()});
-let repText='';
+let repText='',repS=[],repPer='';
 function drawDays(){const a=$('#rf').value,b=$('#rt').value,o=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);o.push(d)}
  $('#days').innerHTML=o.map(d=>{const v=ymd(d);return `<button type="button" data-d="${v}" aria-pressed="${a===v&&b===v}"><span>${['нд','пн','вт','ср','чт','пт','сб'][d.getDay()]}</span><b>${d.getDate()}</b></button>`}).join('')}
 $('#days').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b)return;$('#rf').value=$('#rt').value=b.dataset.d;for(const x of $('#pbar').children)x.setAttribute('aria-pressed',false);view()});
@@ -364,7 +432,7 @@ function rep(){
  const dv=[...ev(data.dev).map(x=>({...x,t:''})),...W.flatMap(t=>ev(data[t]).map(x=>({...x,t})))],acc=[],done=[],work=[];
  for(const {it,h,t} of dv){
   const nm=t?TL[t]+' s/n '+(it.sn||'—')+(it.model?' '+it.model:'')+(it.bort?', борт '+it.bort:''):it.name+(it.model?' '+it.model:'')+(it.sn?' (s/n '+it.sn+')':'');
-  if(h.some(x=>x.c?._new||x.t==='створено'))acc.push(nm+(it.issue?' — '+it.issue:''));
+  if(h.some(x=>x.c?._new||x.t==='створено')&&!String(it.note||'').startsWith('додано при встановленні'))acc.push(nm+(it.issue?' — '+it.issue:''));
   const fin=h.filter(x=>x.c?.stage&&Number(x.c.stage[1])>=5).pop();
   if(fin)done.push(nm+' — '+STG[Number(fin.c.stage[1])]+(it.work?'. Зроблено: '+it.work:''));
   else{const w=h.filter(x=>x.c&&(x.c.work||x.c.stage)&&!x.c._new);if(w.length)work.push(nm+' — '+STG[st(it)]+(it.work?'. Зроблено: '+it.work:''))}
@@ -372,15 +440,22 @@ function rep(){
  const out=[],inn=[];
  for(const {it,h} of ev(data.stock)){let pl=0,mi=0;for(const x of h)if(x.c?.qty){const v=(Number(x.c.qty[1])||0)-(Number(x.c.qty[0])||0);if(v>0)pl+=v;else mi-=v}
   const nm=it.name+(it.spec?' ('+it.spec+')':'');if(mi)out.push(nm+': '+mi+' '+(it.unit||''));if(pl)inn.push(nm+': +'+pl+' '+(it.unit||''))}
- const dr=ev(data.drone).map(({it,h})=>it.name+(it.bort?' борт '+it.bort:'')+(it.sn?' (s/n '+it.sn+')':'')+': '+h.map(x=>x.t).join('; '));
+ const dr=ev(data.drone).map(({it,h})=>[it,h.filter(x=>!String(x.t).startsWith('журнал:'))]).filter(x=>x[1].length).map(([it,h])=>it.name+(it.bort?' борт '+it.bort:'')+': '+h.map(x=>x.t).join('; '));
  const wl=data.drone.flatMap(it=>(it.log||[]).filter(e=>START&&e.d>=a&&e.d<=b&&e.d>=START).map(e=>fd(e.d)+' '+it.name+(it.bort?' ('+it.bort+')':'')+': '+(WT[e.t]||'Інше')+' — '+e.x));
  const per=a===b?fd(a):fd(a)+' – '+fd(b);
  const S=[['Прийнято в роботу',acc],['Зроблено',done],['В процесі (були роботи)',work],['Витрачено матеріалу',out],['Надійшло матеріалу',inn],['Роботи по дронах',wl],['Дрони: зміни',dr]];
- repText='Звіт майстерні за '+per+'\n'+S.filter(x=>x[1].length).map(([t,l])=>'\n'+t+' ('+l.length+'):\n'+l.map(x=>'• '+x).join('\n')).join('\n');
+ repS=S;repPer=per;repText='Звіт майстерні за '+per+'\n'+S.filter(x=>x[1].length).map(([t,l])=>'\n'+t+' ('+l.length+'):\n'+l.map(x=>'• '+x).join('\n')).join('\n');
  const any=S.some(x=>x[1].length);
  $('#rout').innerHTML=`<h2 style="font-size:22px;margin:8px 0 12px">Звіт за ${esc(per)}</h2>`+(any?`<div class="stats">${S.map(([t,l])=>`<div class="stat" style="cursor:default"><b>${l.length}</b><span>${t}</span></div>`).join('')}</div>`+S.filter(x=>x[1].length).map(([t,l])=>`<h3 style="margin:16px 0 6px">${t}</h3><ul class="panel">${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join(''):'<div class="empty panel">За цей період змін немає.</div>');
 }
 $('#rshare').onclick=async()=>{if(navigator.share){try{await navigator.share({title:'Звіт майстерні',text:repText})}catch(e){}return}try{await navigator.clipboard.writeText(repText);toast('Звіт скопійовано')}catch{toast('Не вдалося')}};
+function buildPrint(){
+ const P=PROFS.find(x=>x[0]===prof),now=new Date(),any=repS.some(x=>x[1].length);
+ $('#printv').innerHTML=`<h1>Звіт майстерні за ${esc(repPer)}</h1><span class="pm">Облік: ${esc(P?P[1]:prof)} · складено ${esc(fd(today()))} о ${now.toTimeString().slice(0,5)} · версія ${esc(VERSION)}</span>`+
+ (any?`<h2>Коротко</h2><table><tr><th>Розділ</th><th style="width:30mm">Кількість</th></tr>${repS.filter(x=>x[1].length).map(([t,l])=>`<tr><td>${esc(t)}</td><td>${l.length}</td></tr>`).join('')}</table>`+
+ repS.filter(x=>x[1].length).map(([t,l])=>`<h2>${esc(t)}</h2><table>${l.map((x,i)=>`<tr><td class="n">${i+1}</td><td>${esc(x)}</td></tr>`).join('')}</table>`).join('')
+ :'<p>За цей період змін немає.</p>')+`<div class="sg"><span>Склав (підпис)</span><span>Прийняв (підпис)</span></div>`}
+$('#rpdf').onclick=()=>{buildPrint();const t=document.title;document.title='Звіт '+repPer.replace(/[^0-9.–-]+/g,'_');window.print();setTimeout(()=>document.title=t,1000)};
 $('#rcopy').onclick=async()=>{try{await navigator.clipboard.writeText(repText);$('#rcopy').textContent='Скопійовано'}catch{$('#rcopy').textContent='Не вдалося'}setTimeout(()=>$('#rcopy').textContent='Копіювати звіт',1500)};
 $('#copy').onclick=async()=>{const t=list.map(it=>tab==='drone'?`${it.name}${it.bort?' — '+it.bort:''}${mods(it).map(x=>'; '+TL[x.t]+' '+x.m.sn).join('')}${(it.log||[]).length?'; останнє: '+(WT[it.log[it.log.length-1].t]||'')+' — '+it.log[it.log.length-1].x:''}`:W.includes(tab)?`${TL[tab]} s/n ${it.sn}${it.model?' '+it.model:''} — ${STG[st(it)]}${it.bort?', борт '+it.bort:''}${it.issue?': '+it.issue:''}`:`${it.name}${it.spec?' ('+it.spec+')':''}${it.sn?' s/n '+it.sn:''} — ${it.qty} ${it.unit}${it.place?', '+it.place:''}`).join('\n');try{await navigator.clipboard.writeText(t);$('#copy').textContent='Скопійовано'}catch{$('#copy').textContent='Не вдалося'}setTimeout(()=>$('#copy').textContent='Копіювати список',1500)};
 applyPref();
