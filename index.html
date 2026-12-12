@@ -272,11 +272,12 @@ async function fbDB(){
  await loadJs(b+'firebase-app-compat.js');await loadJs(b+'firebase-auth-compat.js');await loadJs(b+'firebase-firestore-compat.js');
  firebase.initializeApp(FB);
  const auth=firebase.auth();
+ try{await auth.getRedirectResult()}catch(e){$('#lerr').textContent='Не вдалося увійти: '+(e.message||e)}
  let user=await new Promise(r=>{const un=auth.onAuthStateChanged(u=>{un();r(u)})});
  clearTimeout(tm);$('#msg').textContent='';
  if(!user){
   $('#login').hidden=false;$('.app').hidden=true;
-  user=await new Promise(r=>{$('#gbtn').onclick=async()=>{$('#lerr').textContent='';try{const c=await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());r(c.user)}catch(e){$('#lerr').textContent='Не вдалося увійти: '+(e.message||e)}}});
+  user=await new Promise(r=>{$('#gbtn').onclick=async()=>{$('#lerr').textContent='';const pv=new firebase.auth.GoogleAuthProvider();pv.setCustomParameters({prompt:'select_account'});try{const c=await auth.signInWithPopup(pv);r(c.user)}catch(e){if(['auth/popup-blocked','auth/operation-not-supported-in-this-environment','auth/cancelled-popup-request'].includes(e.code)){$('#lerr').textContent='Вікно входу заблоковане, переходжу на сторінку входу Google…';auth.signInWithRedirect(pv)}else $('#lerr').textContent='Не вдалося увійти: '+(e.message||e)}}});
   $('#login').hidden=true;$('.app').hidden=false;
  }
  $('#who').hidden=false;$('#wmail').textContent=user.email||'';
