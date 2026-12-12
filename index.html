@@ -147,13 +147,13 @@ const mods=d=>d.bort?W.flatMap(t=>data[t].filter(m=>bk(m.bort)===bk(d.bort)).map
 const low=it=>Number(it.qty)<=0?2:(it.min!==''&&it.min!=null&&Number(it.qty)<=Number(it.min))?1:0;
 function view(){
  const inW=W.reduce((n,t)=>n+data[t].filter(m=>[0,1,2,3,4].includes(st(m))).length,0),lowN=data.stock.filter(it=>low(it)).length;
- $('#sum').innerHTML=`<span>Дронів <b>${data.drone.length}</b></span><span>На ремонті <b>${data.drone.filter(d=>ds(d)===1).length}</b></span><span>Модулів у роботі <b>${inW}</b></span><span>Матеріалу мало <b>${lowN}</b></span>`;
- const T={drone:['Дрони','Борти, їхній стан і встановлені модулі'],r2:['R2D2','Модулі R2 Defense за серійним номером'],sl:['Starlink','Термінали Starlink за серійним номером'],stock:['Витратний матеріал','Кріплення, клей, кабелі, термоусадка'],rep:['Звіти','Що зроблено за день, тиждень, місяць']}[tab];
+ $('#sum').innerHTML=`<span>Дронів <b>${data.drone.length}</b></span><span>На ремонті <b>${data.drone.filter(d=>ds(d)===1).length}</b></span>${prof==='dji'?'':`<span>Модулів у роботі <b>${inW}</b></span>`}<span>Матеріалу мало <b>${lowN}</b></span>`;
+ const T={drone:['Дрони',prof==='dji'?'Дрони DJI, їхній стан і що встановлено':'Борти, їхній стан і встановлені модулі'],r2:['R2D2','Модулі R2 Defense за серійним номером'],sl:['Starlink','Термінали Starlink за серійним номером'],stock:['Витратний матеріал','Кріплення, клей, кабелі, термоусадка'],rep:['Звіти','Що зроблено за день, тиждень, місяць']}[tab];
  $('#title').textContent=T[0];$('#sub').textContent=T[1];
  $('#rep').hidden=tab!=='rep';$('#lists').hidden=tab==='rep';$('#add').hidden=tab==='rep';
  if(tab==='rep'){rep();return}
  const q=$('#q').value.trim().toLowerCase(),all=data[tab];
- $('#cbar').hidden=tab!=='stock';$('#dhint').hidden=tab!=='drone';
+ $('#cbar').hidden=tab!=='stock';$('#dhint').hidden=tab!=='drone'||prof==='dji';
  let l=all;
  if(W.includes(tab)){
   const cnt=GR.map(g=>all.filter(it=>g[2].includes(st(it))).length);
@@ -233,6 +233,7 @@ $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-k]
 $('#stats').addEventListener('click',e=>{const b=e.target.closest('.stat');if(!b)return;if(b.dataset.g){grp=Number(b.dataset.g);view();return}const c=Number(b.dataset.c);sf=sf===c?-1:c;view()});
 $('#cbar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.cat;view()});
 $('#q').addEventListener('input',view);
+if(prof==='dji'&&!window.claude){for(const k of ['r2','sl'])document.querySelector(`#tabs [data-k=${k}]`).hidden=true}
 $('#prof').innerHTML=PROFS.map(([k,l])=>`<button type="button" data-p="${k}" aria-pressed="${k===prof}">${l}</button>`).join('');
 $('#prof').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b||b.dataset.p===prof)return;try{localStorage.setItem('oblik-profile',b.dataset.p)}catch(err){}location.reload()});
 $('#bsave').onclick=()=>{if(!LDB)return;const b=new Blob([JSON.stringify(LDB.dump(),null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='oblik-'+prof+'-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
