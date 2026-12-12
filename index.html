@@ -206,7 +206,7 @@ const svg=(k,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" fill="none" stroke=
 const CATI={'Болти':'bolt','Гайки':'nut','Шурупи':'screw','Клей':'glue','Кабелі':'cable','Конектори':'plug','Термоусадки':'tube'};
 const WTI=['diag','fix','tune','plus','minus','fly','note'];
 const th=(k,c)=>`<span class="th ${c||''}">${svg(k)}</span>`;
-const VERSION='1.2';
+const VERSION='1.3';
 const START='';
 const STG=['Прийнято','Діагностика','Чекає запчастин','Ремонт / пайка','Налаштування','Готово','Видано'];
 const DS=['Справний','На ремонті','Не комплект','Списаний'],DSC=['ok','warn','mid','bad'];
@@ -227,7 +227,7 @@ let FL=[],cat='',tab='drone',data={dev:[],stock:[],drone:[],r2:[],sl:[]},sf=-1,c
 const st=it=>{const n=Number(it.stage);return n>=0&&n<STG.length?n:0};
 const ds=it=>{const n=Number(it.ds);return n>=0&&n<DS.length?n:0};
 const bk=v=>String(v||'').trim().toUpperCase();
-const RS=['Очікує','В ремонті','Готовий'],RSC=['warn','mid','ok'],rsOf=d=>d.rs!==undefined&&d.rs!==''?Number(d.rs):((d.log||[]).length?1:0);
+const RS=['Очікує','В ремонті','Готовий','Відправлено на базу'],RSC=['warn','mid','ok',''],rsOf=d=>d.rs!==undefined&&d.rs!==''?Number(d.rs):((d.log||[]).length?1:0);
 const mods=d=>d.bort?W.flatMap(t=>data[t].filter(m=>bk(m.bort)===bk(d.bort)).map(m=>({t,m}))):[];
 const low=it=>Number(it.qty)<=0?2:(it.min!==''&&it.min!=null&&Number(it.qty)<=Number(it.min))?1:0;
 function view(){
@@ -247,8 +247,8 @@ function view(){
   l=all.filter(it=>GR[grp][2].includes(st(it)));
   $('#th').innerHTML='<tr><th>'+TL[tab]+'</th><th>Етап</th><th>Несправність / зроблено</th><th>Борт</th><th>Прийнято</th></tr>';
  }else if(tab==='drone'){
-  const rc=[1,2,0].map(i=>[i,all.filter(d=>rsOf(d)===i).length]);
-  $('#stats').innerHTML=rc.map(([i,n])=>`<button class="stat" data-c="${i}" aria-pressed="${sf===i}"><b class="${RSC[i]}">${n}</b><span>${i===2?'Готові':RS[i]}</span></button>`).join('');
+  const rc=[1,2,0,3].map(i=>[i,all.filter(d=>rsOf(d)===i).length]);
+  $('#stats').innerHTML=rc.map(([i,n])=>`<button class="stat" data-c="${i}" aria-pressed="${sf===i}"><b class="${RSC[i]}">${n}</b><span>${i===2?'Готові':i===3?'Відправлено':RS[i]}</span></button>`).join('');
   if(sf>=0)l=all.filter(d=>rsOf(d)===sf);
   $('#th').innerHTML='<tr><th>Борт</th><th>Встановлено</th><th>Остання робота</th></tr>';
  }else{
@@ -261,6 +261,7 @@ function view(){
   $('#th').innerHTML='<tr><th>Назва</th><th>К-сть</th><th>Де лежить</th><th>Примітка</th></tr>';
  }
  if(q)l=l.filter(it=>(Object.values(it).filter(v=>typeof v!=='object').join(' ')+(tab==='drone'?' '+mods(it).map(x=>x.m.sn).join(' '):'')).toLowerCase().includes(q));
+ if(tab==='drone'&&sf<0&&!q)l=l.filter(d=>rsOf(d)!==3);
  l=l.slice().sort(tab==='drone'?(a,b)=>(a.name||'').localeCompare(b.name||'','uk',{numeric:true}):W.includes(tab)?(a,b)=>st(a)-st(b)||(a.dateIn||'').localeCompare(b.dateIn||''):(a,b)=>(a.cat||'').localeCompare(b.cat||'','uk')||(a.name||'').localeCompare(b.name||'','uk'));
  list=l;
  $('#rows').innerHTML=l.map(it=>tab==='drone'?
@@ -322,13 +323,13 @@ $('#wadd').onclick=async()=>{
  const t=Number($('#wtype').value),{id,...old}=it,d={...old,log:[...(it.log||[]),{d:today(),t,x,...(mat?{m:mat.id,q:mq}:{}),...(pid?{p:pid}:{})}]};delete d.hist;delete d.upd;
  $('#wadd').disabled=true;
  try{if(mat){const {id:mid,...mo}=mat,md={...mo,qty:Math.max(0,(Number(mat.qty)||0)-mq)};delete md.hist;delete md.upd;const t0=tab;tab='stock';const pr=save(mid,md,mat);tab=t0;await pr;const mh=md.hist;mh[mh.length-1].t='на борт '+(it.bort||it.name)+': −'+mq;await cols.stock.doc(mid).set(md)}
- await save(id,d,it);const h=d.hist;h[h.length-1].t='журнал: '+WT[t]+' — '+x;await cols.drone.doc(id).set(d);$('#wtext').value='';drawLog(d);patch('drone',id,d);if([0,1,2].includes(t)&&rsOf(it)===0){const n=await setRS(data.drone.find(i=>i.id===id),1,0);drawRS(n);$('#dav .av').className='av '+RSC[1]}toast(mat?'Додано, списано зі складу':'Додано в журнал')}catch(err){$('#msg').textContent='Не вдалося зберегти: '+(err?.message||err)}
+ await save(id,d,it);const h=d.hist;h[h.length-1].t='журнал: '+WT[t]+' — '+x;await cols.drone.doc(id).set(d);$('#wtext').value='';drawLog(d);patch('drone',id,d);if([0,1,2].includes(t)&&[0,3].includes(rsOf(it))){const n=await setRS(data.drone.find(i=>i.id===id),1,rsOf(it));drawRS(n);$('#dav .av').className='av '+RSC[1]}toast(mat?'Додано, списано зі складу':'Додано в журнал')}catch(err){$('#msg').textContent='Не вдалося зберегти: '+(err?.message||err)}
  $('#wadd').disabled=false;
 };
 // ---- стан борту
 function drawRS(it){const r=rsOf(it);$('#rsb').innerHTML=RS.map((n,i)=>`<button type="button" data-v="${i}" aria-pressed="${r===i}">${n}</button>`).join('')}
 async function setRS(it,v,a0){const a=a0??rsOf(it),has=it.rs!==undefined&&it.rs!=='';if(has&&a===v)return it;const {id,...o}=it,d={...o,rs:v};delete d.hist;delete d.upd;await saveAs('drone',id,d,it);const h=d.hist;h[h.length-1]={d:today(),t:'стан: '+RS[a]+' → '+RS[v],c:{rs:[a,v]}};await cols.drone.doc(id).set(d);patch('drone',id,d);return data.drone.find(i=>i.id===id)}
-$('#rsb').addEventListener('click',async e=>{const b=e.target.closest('button[data-v]');if(!b)return;const it=data.drone.find(i=>i.id===editId);if(!it)return;try{const n=await setRS(it,Number(b.dataset.v));drawRS(n);$('#dav .av').className='av '+RSC[rsOf(n)];toast('Стан: '+RS[rsOf(n)])}catch(err){$('#msg').textContent='Не вдалося: '+(err?.message||err)}});
+$('#rsb').addEventListener('click',async e=>{const b=e.target.closest('button[data-v]');if(!b)return;const it=data.drone.find(i=>i.id===editId);if(!it)return;try{const v=Number(b.dataset.v);let n=await setRS(it,v);if(v===3&&rsOf(it)!==3){n=await addLog(n,6,'Відправлено на базу');drawLog(n)}drawRS(n);$('#dav .av').className='av '+RSC[rsOf(n)];toast('Стан: '+RS[rsOf(n)])}catch(err){$('#msg').textContent='Не вдалося: '+(err?.message||err)}});
 // ---- модулі на борту
 const patch=(t,id,d)=>{const i=data[t].findIndex(x=>x.id===id);if(i>=0)data[t][i]={id,...d};else data[t].push({id,...d})};
 async function saveAs(t,id,d,old){const t0=tab;tab=t;let pr;try{pr=save(id,d,old)}finally{tab=t0}await pr;patch(t,id,d)}
