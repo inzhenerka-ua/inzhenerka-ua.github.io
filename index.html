@@ -210,7 +210,7 @@ const svg=(k,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" fill="none" stroke=
 const CATI={'Болти':'bolt','Гайки':'nut','Шурупи':'screw','Клей':'glue','Кабелі':'cable','Конектори':'plug','Термоусадки':'tube'};
 const WTI=['diag','fix','tune','plus','minus','fly','note'];
 const th=(k,c)=>`<span class="th ${c||''}">${svg(k)}</span>`;
-const VERSION='1.6';
+const VERSION='1.7';
 const START='';
 const STG=['Прийнято','Діагностика','Чекає запчастин','Ремонт / пайка','Налаштування','Готово','Видано'];
 const DS=['Справний','На ремонті','Не комплект','Списаний'],DSC=['ok','warn','mid','bad'];
@@ -285,6 +285,7 @@ function view(){
  $('#cats').innerHTML=[...new Set([...CATS,...data.stock.map(i=>i.cat).filter(Boolean)])].map(c=>`<option value="${esc(c)}">`).join('');
 }
 function input([k,lab,t,cl,ph],i){
+ if(prof==='dji'&&tab==='drone')ph={name:'напр. DJI Mavic 3 №2',bort:'напр. серійний номер DJI'}[k]||ph;
  const p=ph?` placeholder="${ph}"`:'';
  const el=t==='area'?`<textarea name="${k}" rows="2"${p}></textarea>`:t==='dst'?`<select name="${k}">${DS.map((s,i)=>`<option value="${i}">${s}</option>`).join('')}</select>`:t==='stage'?`<select name="${k}">${STG.map((s,i)=>`<option value="${i}">${s}</option>`).join('')}</select>`:t==='num'?`<input name="${k}" type="number" min="0" step="any"${p}>`:t==='date'?`<input name="${k}" type="date">`:`<input name="${k}"${t==='cat'?' list="cats"':t==='unit'?' list="units"':''}${t==='bort'?' list="borts"':''}${i===0?' required':''}${p}>`;
  return k==='sn'?`<label class="${cl}">${lab}<span style="display:flex;gap:6px">${el}<button type="button" class="ib scanb" aria-label="Сканувати">${svg('scan')}</button></span></label>`:`<label class="${cl}">${lab}${el}</label>`;
